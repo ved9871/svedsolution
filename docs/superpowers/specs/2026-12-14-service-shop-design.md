@@ -132,7 +132,9 @@ Endpoints (Pages Functions):
   leads token). Status change to paid, completed or cancelled with an optional note.
 
 Each new order and each transaction ID is also sent to the existing Google Sheet webhook
-with `type: "order"`, and to the owner's inbox.
+with `type: "order"`, and to the owner's inbox(es) named in the Cloudflare variable
+`ORDER_EMAILS` (falls back to `TO_EMAIL`, then hello@svedsolution.com). No personal address
+is written into the code.
 
 ## Emails (Resend, sender as the contact form)
 
@@ -182,6 +184,8 @@ as with leads.
 
 - Confirm the PayPal handle is `SNVSolution` (the brand is SVED Solution).
 - Resend must send to any address from `send.svedsolution.com` (already used for leads).
+- Set `ORDER_EMAILS` in Cloudflare (Production and Preview) to the inboxes that should get
+  order notifications.
 - Paste the Skydo receiving details into the Cloudflare secrets `BANK_DETAILS_US` and
   `BANK_DETAILS_UK` (Production and Preview), then redeploy. Claude does not enter bank
   or routing numbers itself.
