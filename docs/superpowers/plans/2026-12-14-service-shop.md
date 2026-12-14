@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Let UK and US buyers order 49 fixed-price SEO services on svedsolution.com, pay by paypal.me or bank transfer, and get emailed updates, while the owner confirms payments on a private orders page.
+**Goal:** Let UK and US buyers order 48 fixed-price SEO services on svedsolution.com, pay by paypal.me or bank transfer, and get emailed updates, while the owner confirms payments on a private orders page.
 
 **Architecture:** One catalogue file (`data/shop-catalog.json`) feeds both `build.py` (static shop, product, checkout and order pages) and a generated JS module that Cloudflare Pages Functions use to price orders on the server. Orders live in the existing Workers KV namespace, emails go through Resend, and rows go to the existing Google Sheet webhook. Browser code is plain JavaScript in `assets/`.
 
@@ -29,7 +29,7 @@
 
 | File | Responsibility |
 |---|---|
-| `data/shop-catalog.json` | The 22 product families, 49 options, prices, copy and limits. Single source of truth. |
+| `data/shop-catalog.json` | The 22 product families, 48 options, prices, copy and limits. Single source of truth. |
 | `shop_catalog.py` | Load and validate the catalogue; write the JS mirror. |
 | `functions/_lib/shop-catalog.js` | Generated mirror of the catalogue for Functions. Committed. |
 | `functions/_lib/shop.js` | Pure order logic: pricing, validation, ids, KV storage, statuses, auth. |
@@ -115,7 +115,7 @@ class CatalogTest(unittest.TestCase):
 
     def test_counts(self):
         self.assertEqual(len(self.cat["families"]), 22)
-        self.assertEqual(sum(len(f["options"]) for f in self.cat["families"]), 49)
+        self.assertEqual(sum(len(f["options"]) for f in self.cat["families"]), 48)
 
     def test_every_approved_price(self):
         self.assertEqual(shop_catalog.skus(self.cat), APPROVED)
@@ -610,7 +610,7 @@ Expected: 5 tests, all `ok`.
 
 ```bash
 git add data/shop-catalog.json shop_catalog.py functions/_lib/shop-catalog.js tests/python/test_shop_catalog.py
-git commit -m "Shop: catalogue of 22 product families and 49 approved prices
+git commit -m "Shop: catalogue of 22 product families and 48 approved prices
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ```
@@ -1977,11 +1977,11 @@ class ShopPagesTest(unittest.TestCase):
         body = self.by["checkout/"]["body"]
         m = re.search(r'<script type="application/json" id="shop-data">(.*?)</script>', body, re.S)
         data = json.loads(m.group(1))
-        self.assertEqual(len(data["items"]), 49)
+        self.assertEqual(len(data["items"]), 48)
         self.assertEqual(data["items"]["guest-posts:dr50"], {
             "family": "Guest posts", "slug": "guest-posts", "option": "DR50+", "price": 229,
             "max": 50, "unit": "per link", "category": "links"})
-        self.assertEqual(len(data["order"]), 49)
+        self.assertEqual(len(data["order"]), 48)
         self.assertEqual(data["handle"], "SNVSolution")
         for needle in ('id="checkout-form"', 'id="basket-rows"', 'id="add-sku"', 'id="terms"',
                        'name="company_website"', 'id="pay-step" hidden', '/assets/vendor/qrcode.js',

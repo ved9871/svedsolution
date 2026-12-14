@@ -23,7 +23,7 @@ confirms payments and completes orders from a private page.
 | Refunds | Generous policy (see Order terms). |
 | Recurring work | Monthly retainers stay on the services pages ("Book a call"); not sold in the shop. |
 
-## Catalogue (49 options in 22 families)
+## Catalogue (48 options in 22 families)
 
 One catalogue file is the single source of truth. build.py reads it to generate pages;
 the order Function reads it to recalculate every price on the server.
