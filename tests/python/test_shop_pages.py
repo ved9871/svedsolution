@@ -34,6 +34,21 @@ class ShopPagesTest(unittest.TestCase):
         for p in self.pages:
             self.assertEqual(p["rel"], p["slug"] + "index.html")
 
+    def test_title_and_description_are_safe_inside_attributes(self):
+        for p in self.pages:
+            for field in ("title", "desc"):
+                self.assertNotIn('"', p[field], (p["slug"], field))
+                self.assertNotIn("<", p[field], (p["slug"], field))
+                self.assertNotRegex(p[field], r"&(?!(amp|quot|lt|gt|#\d+|#x[0-9a-f]+);)", (p["slug"], field))
+        self.assertIn("&quot;best of&quot;", self.by["shop/listicle-placements/"]["desc"])
+
+    def test_shop_index_checkout_links_are_nofollow(self):
+        body = self.by["shop/"]["body"]
+        links = re.findall(r'<a [^>]*href="/checkout/\?add=[^>]*>', body)
+        self.assertTrue(links)
+        for a in links:
+            self.assertIn('rel="nofollow"', a)
+
     def test_noindex_only_on_private_pages(self):
         for p in self.pages:
             self.assertEqual(p["noindex"], p["slug"] in NOINDEX, p["slug"])
@@ -87,7 +102,7 @@ class ShopPagesTest(unittest.TestCase):
         self.assertEqual(len(data["order"]), 48)
         self.assertEqual(data["handle"], "SNVSolution")
         for needle in ('id="checkout-form"', 'id="basket-rows"', 'id="add-sku"', 'id="terms"',
-                       'name="company_website"', 'id="pay-step" hidden', '/assets/vendor/qrcode.js',
+                       'name="hp_field"', 'id="pay-step" hidden', '/assets/vendor/qrcode.js',
                        '/assets/shop.js', 'href="/terms/#orders"'):
             self.assertIn(needle, body)
         self.assertLess(body.index("/assets/vendor/qrcode.js"), body.index("/assets/shop.js"))

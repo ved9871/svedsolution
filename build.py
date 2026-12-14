@@ -2924,7 +2924,7 @@ TERMS_SECTIONS = [
   "<p>Questions about these terms, an invoice, or anything else: <a href=\"mailto:hello@svedsolution.com\">hello@svedsolution.com</a> or <a href=\"https://api.whatsapp.com/send?phone=917846045690\">+91 78460 45690</a>.</p>"),
 
  ("orders", 15, "Shop orders, delivery and refunds",
-  "<p>These terms apply to services bought through the <a href=\"/shop/\">shop</a>. Prices are in US dollars and no tax is added. Work starts when we confirm your payment, and the delivery time on each product page is an estimate in working days from that point.</p>"
+  "<p>These terms apply to services bought through the <a href=\"/shop/\">shop</a>. For shop orders this section applies instead of the fee terms in section 4. Prices are in US dollars and no tax is added. Work starts when we confirm your payment, and the delivery time on each product page is an estimate in working days from that point.</p>"
   "<ul>"
   "<li><strong>Before work starts:</strong> cancel for a full refund.</li>"
   "<li><strong>After work starts:</strong> you are refunded for any item we do not deliver.</li>"
@@ -2952,8 +2952,9 @@ PRIVACY_SECTIONS = [
   "<li><strong>Cloudflare</strong> &mdash; hosting, security and email routing</li>"
   "<li><strong>Google Analytics 4</strong> &mdash; anonymised traffic measurement</li>"
   "<li><strong>Resend</strong> &mdash; transactional email delivery</li>"
-  "<li><strong>Google Workspace and Google Sheets</strong> &mdash; where enquiries are received and recorded</li>"
+  "<li><strong>Google Workspace and Google Sheets</strong> &mdash; where enquiries are received and recorded, and where order details are kept</li>"
   "<li><strong>Cal.com</strong> &mdash; call booking, if you book one</li>"
+  "<li><strong>PayPal</strong> and <strong>your own bank</strong> &mdash; they handle the payment when you pay for an order by PayPal or bank transfer; we only see the transaction ID or reference you give us</li>"
   "</ul>"
   "<p>Each holds only what it needs to do its job.</p>"),
 
@@ -3317,8 +3318,11 @@ def build():
         if p["noindex"]:
             assert html.count(ROBOTS_INDEX) == 1, p["slug"]
             html = html.replace(ROBOTS_INDEX, ROBOTS_NOINDEX)
-        if p["slug"].startswith("order/"):
-            # The order key sits in the URL query; keep it away from analytics.
+        if p["slug"].startswith("order/") or p["slug"] == "orders-admin/":
+            # The order key sits in the URL query (and the admin page lists every
+            # customer); keep both away from analytics and never send a referrer.
+            assert html.count("<head>") == 1, p["slug"]
+            html = html.replace("<head>", '<head>\n<meta name="referrer" content="no-referrer">', 1)
             for snippet in (GTM_HEAD.replace("GTM_CONTAINER_ID", GTM_ID),
                             GTM_BODY.replace("GTM_CONTAINER_ID", GTM_ID)):
                 assert html.count(snippet) == 1, p["slug"]

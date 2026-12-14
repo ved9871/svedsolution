@@ -30,5 +30,13 @@
 /admin/*
   X-Robots-Tag: noindex, nofollow
 
+/orders-admin/*
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: no-referrer
+
+# The order key sits in the URL query string, so never send it as a referrer.
+/order/*
+  Referrer-Policy: no-referrer
+
 /api/*
   Cache-Control: no-store

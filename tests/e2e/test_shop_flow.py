@@ -125,7 +125,12 @@ def check_analytics():
         with open(os.path.join(DIST, *parts), encoding="utf-8") as f:
             return f.read()
     for rel in ("order/received", "order/pay"):
-        check("GTM-M94D8W4K" not in html(*rel.split("/"), "index.html"), f"{rel} page carries no analytics tag")
+        page_html = html(*rel.split("/"), "index.html")
+        check("GTM-M94D8W4K" not in page_html, f"{rel} page carries no analytics tag")
+        check('<meta name="referrer" content="no-referrer">' in page_html, f"{rel} page sends no referrer")
+    admin_html = html("orders-admin", "index.html")
+    check("GTM-M94D8W4K" not in admin_html, "orders-admin page carries no analytics tag")
+    check('<meta name="referrer" content="no-referrer">' in admin_html, "orders-admin page sends no referrer")
     check("GTM-M94D8W4K" in html("checkout", "index.html"), "checkout page keeps the analytics tag")
 
 

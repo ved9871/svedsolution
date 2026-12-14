@@ -60,7 +60,8 @@ def shop_data_script(cat):
 
 
 def page(slug, title, desc, body, crumbs, schema_parts=(), faqs=(), noindex=False):
-    return {"rel": slug + "index.html", "slug": slug, "title": title, "desc": desc, "body": body,
+    # title and desc go straight into HTML attributes, so escape them here.
+    return {"rel": slug + "index.html", "slug": slug, "title": esc(title), "desc": esc(desc), "body": body,
             "crumbs": list(crumbs), "schema_parts": list(schema_parts), "faqs": list(faqs),
             "noindex": noindex}
 
@@ -76,7 +77,7 @@ def shop_index(cat, h):
         <p>{esc(f["summary"])}</p>
         <p class="shop-from">From <strong>{money(from_price(f))}</strong> <span>{esc(f["unit"])}</span></p>
         <div class="btn-row">
-          <a class="btn btn-primary btn-sm" href="/checkout/?add={esc(first)}&amp;qty=1">Order now</a>
+          <a class="btn btn-primary btn-sm" href="/checkout/?add={esc(first)}&amp;qty=1" rel="nofollow">Order now</a>
           <a class="btn btn-ghost btn-sm" href="/shop/{f["slug"]}/">Details</a>
         </div>
       </div>''')
@@ -201,7 +202,7 @@ def checkout_page(cat, h):
           <div id="summary-lines"></div>
           <p class="shop-grand">Total <strong id="order-total">$0</strong></p>
           <label class="shop-check"><input type="checkbox" id="terms"> <span>I agree to the <a href="/terms/#orders" target="_blank" rel="noopener">order terms and refund policy</a>.</span></label>
-          <input type="text" name="company_website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="text" name="hp_field" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="btn btn-primary btn-lg" type="submit" id="place-order" style="width:100%;justify-content:center">Place order</button>
           <p class="form-error" id="checkout-error" role="alert"></p>
           <p class="faint" style="font-size:.8rem">You pay on the next step, by PayPal or bank transfer. Prices in US dollars. No tax is added.</p>

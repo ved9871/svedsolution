@@ -47,7 +47,7 @@ test('POST /api/order explains bad input in plain words', async () => {
 test('POST /api/order treats a filled honeypot as success without storing', async () => {
   const kv = fakeKV(); const cap = captureFetch();
   try {
-    const r = await place(kv, { ...valid, company_website: 'spam' });
+    const r = await place(kv, { ...valid, hp_field: 'spam' });
     assert.equal(r.res.status, 200);
     assert.equal(kv.store.has('order:SVD-1001'), false);
     assert.equal(cap.calls.length, 0);
@@ -107,5 +107,46 @@ test('POST /api/order/pay rejects bad references, wrong keys and paid orders', a
     res = await payApi.onRequestPost({ request: post('/api/order/pay', { id: body.id, k: body.key, txnId: 'NEWREF999' }), env: envFor(kv) });
     assert.equal((await res.json()).status, 'paid');
     assert.equal(JSON.parse(kv.store.get(`order:${body.id}`)).txnId, '');
+  } finally { cap.restore(); }
+});
+
+test('POST /api/order still emails the owner when storage fails', async () => {
+  const kv = fakeKV(); kv.put = async () => { throw new Error('KV down'); };
+  const cap = captureFetch();
+  try {
+    const { res, body } = await place(kv, valid, envFor(kv, { RESEND_KEY: 're_test' }));
+    assert.equal(res.status, 200);
+    assert.match(body.key, /^[a-f0-9]{32}$/);
+    assert.ok(cap.calls.some(c => c.url === 'https://api.resend.com/emails'), 'owner email was sent');
+  } finally { cap.restore(); }
+});
+
+test('POST /api/order/pay allows 10 submissions an hour per connection', async () => {
+  const kv = fakeKV(); const cap = captureFetch();
+  try {
+    const { body: o } = await place(kv);
+    const submit = () => payApi.onRequestPost({
+      request: post('/api/order/pay', { id: o.id, k: o.key, method: 'paypal', txnId: 'ABC123XYZ' }, { 'cf-connecting-ip': '198.51.100.77' }),
+      env: envFor(kv)
+    });
+    for (let i = 0; i < 10; i++) assert.equal((await submit()).status, 200);
+    assert.equal((await submit()).status, 429);
+  } finally { cap.restore(); }
+});
+
+test('POST /api/order/pay with the same details again saves and emails nothing', async () => {
+  const kv = fakeKV(); const cap = captureFetch();
+  try {
+    const { body: o } = await place(kv);
+    const submit = () => payApi.onRequestPost({ request: post('/api/order/pay', { id: o.id, k: o.key, method: 'paypal', txnId: 'ABC123XYZ' }), env: envFor(kv, { RESEND_KEY: 're_test' }) });
+    assert.equal((await submit()).status, 200);
+    assert.ok(cap.calls.some(c => c.url === 'https://api.resend.com/emails'), 'first submission emails the owner');
+    const before = cap.calls.length;
+    const historyLen = JSON.parse(kv.store.get(`order:${o.id}`)).history.length;
+    const again = await submit();
+    assert.equal(again.status, 200);
+    assert.equal((await again.json()).status, 'payment_submitted');
+    assert.equal(cap.calls.length, before);
+    assert.equal(JSON.parse(kv.store.get(`order:${o.id}`)).history.length, historyLen);
   } finally { cap.restore(); }
 });

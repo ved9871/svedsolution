@@ -220,7 +220,7 @@
         lines: basket.map(function (l) { return { sku: l.sku, qty: l.qty, target: l.target, instructions: l.instructions }; }),
         name: f.name.value.trim(), email: f.email.value.trim(), company: f.company.value.trim(),
         website: f.website.value.trim(), country: f.country.value, notes: f.notes.value.trim(),
-        terms: app.querySelector('#terms').checked, company_website: f.company_website.value
+        terms: app.querySelector('#terms').checked, hp_field: f.hp_field.value
       };
       var problem = !payload.lines.length ? 'Your basket is empty.'
         : !payload.name ? 'Please enter your name.'
@@ -231,6 +231,8 @@
       btn.disabled = true; btn.textContent = 'Placing order…';
       postJSON('/api/order', payload)
         .then(function (j) {
+          // No key means the order was not stored (for example a filled hidden field). Keep the basket.
+          if (!j || !j.key) throw new Error('Something went wrong placing your order. Please email hello@svedsolution.com.');
           basket = []; writeBasket(basket);
           (window.dataLayer = window.dataLayer || []).push({ event: 'order_placed', order_id: j.id, value: j.total, currency: 'USD' });
           form.hidden = true;
