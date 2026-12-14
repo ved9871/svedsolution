@@ -120,8 +120,18 @@ def flow(browser, width, height, label):
     page.close()
 
 
+def check_analytics():
+    def html(*parts):
+        with open(os.path.join(DIST, *parts), encoding="utf-8") as f:
+            return f.read()
+    for rel in ("order/received", "order/pay"):
+        check("GTM-M94D8W4K" not in html(*rel.split("/"), "index.html"), f"{rel} page carries no analytics tag")
+    check("GTM-M94D8W4K" in html("checkout", "index.html"), "checkout page keeps the analytics tag")
+
+
 def main():
     assert os.path.isfile(os.path.join(DIST, "shop", "index.html")), "run python build.py first"
+    check_analytics()
     proc = serve()
     try:
         with sync_playwright() as p:

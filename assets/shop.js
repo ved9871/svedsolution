@@ -254,10 +254,13 @@
         }).join('');
         var next = o.status === 'awaiting_payment'
           ? '<p><a class="btn btn-primary" href="/order/pay/?id=' + encodeURIComponent(o.id) + '&k=' + encodeURIComponent(k) + '">Pay now</a></p>'
-          : '<p>We will check your payment and email you when work starts.</p>';
+          : o.status === 'payment_submitted' ? '<p>We will check your payment and email you when work starts.</p>' : '';
+        var heads = { paid: 'Payment received. Work is under way.', completed: 'Your order is complete.', cancelled: 'This order was cancelled.' };
+        var head = heads[o.status] || 'Your order is in process.';
+        var intro = heads[o.status] ? '' : 'You will receive an email shortly. ';
         el.innerHTML = '<p class="eyebrow">Order ' + esc(o.id) + '</p>'
-          + '<h2>Your order is in process.</h2>'
-          + '<p>You will receive an email shortly. Status: <strong>' + esc(o.statusLabel) + '</strong>.</p>'
+          + '<h2>' + esc(head) + '</h2>'
+          + '<p>' + intro + 'Status: <strong>' + esc(o.statusLabel) + '</strong>.</p>'
           + lines + '<p class="shop-grand">Total <strong>' + money(o.total) + '</strong></p>' + next
           + '<p class="faint">Questions? Email <a href="mailto:hello@svedsolution.com">hello@svedsolution.com</a> with your order number.</p>';
       })

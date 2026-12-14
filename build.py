@@ -3317,7 +3317,13 @@ def build():
         if p["noindex"]:
             assert html.count(ROBOTS_INDEX) == 1, p["slug"]
             html = html.replace(ROBOTS_INDEX, ROBOTS_NOINDEX)
-        else:
+        if p["slug"].startswith("order/"):
+            # The order key sits in the URL query; keep it away from analytics.
+            for snippet in (GTM_HEAD.replace("GTM_CONTAINER_ID", GTM_ID),
+                            GTM_BODY.replace("GTM_CONTAINER_ID", GTM_ID)):
+                assert html.count(snippet) == 1, p["slug"]
+                html = html.replace(snippet, "")
+        if not p["noindex"]:
             shop_slugs.append(p["slug"])
         written.append((p["rel"], write(p["rel"], html)))
 
