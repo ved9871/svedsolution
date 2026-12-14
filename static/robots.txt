@@ -5,6 +5,9 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /api/
+Disallow: /checkout/
+Disallow: /order/
+Disallow: /orders-admin/
 
 # --- AI / LLM crawlers: retrieval and citation ---
 User-agent: GPTBot

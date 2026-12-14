@@ -6,6 +6,9 @@ preview works over file:// and converts cleanly to a Kadence WordPress build.
 """
 import os, re, io, datetime as _dt
 
+import shop_catalog
+import shop_pages
+
 OUT = os.path.dirname(os.path.abspath(__file__))
 
 SITE = "SVED Solution"
@@ -163,6 +166,7 @@ NAV = """
     </div>
   </div>
   <a href="case-studies.html" data-nav="case-studies">Case Studies</a>
+  <a href="/shop/" data-nav="shop">Shop</a>
   <div class="has-drop">
     <a href="insights.html" data-nav="insights">Insights &#9662;</a>
     <div class="drop" style="min-width:340px">
@@ -240,6 +244,7 @@ FOOTER = f"""
           <li><a href="about.html">About</a></li>
           <li><a href="about.html#team">Team</a></li>
           <li><a href="case-studies.html">Case Studies</a></li>
+          <li><a href="/shop/">Shop</a></li>
           <li><a href="reviews.html">Reviews</a></li>
           <li><a href="insights.html">Blog</a></li>
           <li><a href="contact.html">Contact</a></li>
@@ -2829,7 +2834,7 @@ def service_page(s):
 """
 
 
-LEGAL_UPDATED = "17 November 2026"
+LEGAL_UPDATED = "14 December 2026"
 
 
 def legal_page(title, intro, sections):
@@ -2917,11 +2922,23 @@ TERMS_SECTIONS = [
 
  ("contact", 14, "Contact",
   "<p>Questions about these terms, an invoice, or anything else: <a href=\"mailto:hello@svedsolution.com\">hello@svedsolution.com</a> or <a href=\"https://api.whatsapp.com/send?phone=917846045690\">+91 78460 45690</a>.</p>"),
+
+ ("orders", 15, "Shop orders, delivery and refunds",
+  "<p>These terms apply to services bought through the <a href=\"/shop/\">shop</a>. Prices are in US dollars and no tax is added. Work starts when we confirm your payment, and the delivery time on each product page is an estimate in working days from that point.</p>"
+  "<ul>"
+  "<li><strong>Before work starts:</strong> cancel for a full refund.</li>"
+  "<li><strong>After work starts:</strong> you are refunded for any item we do not deliver.</li>"
+  "<li><strong>Link quality:</strong> if a link we place is on a site below the DR or DA you ordered on the day the link goes live, you get your money back for that link.</li>"
+  "<li><strong>Removed links:</strong> if a link we placed is removed, we replace it free of charge for as long as the site exists.</li>"
+  "<li><strong>Written content:</strong> one round of edits is included.</li>"
+  "</ul>"
+  "<p>Refunds go back by the method you paid with. We do not promise rankings, traffic or mentions in AI answers; see section 6. To cancel or ask for a refund, email <a href=\"mailto:hello@svedsolution.com\">hello@svedsolution.com</a> with your order number.</p>"),
 ]
 
 PRIVACY_SECTIONS = [
  ("collect", 1, "What we collect",
   "<p><strong>When you submit a form.</strong> Your name, email address, website, phone number if you give it, and whatever you write in the message field. Nothing more.</p>"
+  "<p><strong>When you place an order.</strong> Your name, email address, company or project name, website, country, the services you order with any instructions, and the PayPal transaction ID or bank transfer reference you give us. We never see your card details or bank login.</p>"
   "<p><strong>When you run the free AI visibility check.</strong> Your name, your email address, the website you enter and the score it gets. We fetch that site's public pages to score them, and keep the result for 24 hours so a repeat check is fast. We use your details to send you the result and to follow up about it.</p><p><strong>If you tick the newsletter box.</strong> We add your email address to our AI news list, with the date and the wording you agreed to. The box is optional and unticked by default; leaving it empty means we will not send you marketing email.</p>"
   "<p><strong>When you browse.</strong> Google Analytics 4 records anonymised, aggregated usage &mdash; pages viewed, approximate region, device type, referrer. We do not use it to identify individuals.</p>"),
 
@@ -2944,7 +2961,7 @@ PRIVACY_SECTIONS = [
   "<p>We set no advertising or tracking cookies of our own. Google Analytics sets its own analytics cookies. The consultation popup uses your browser's session storage to remember it has already been shown, so it does not reappear on every page &mdash; that never leaves your device.</p>"),
 
  ("retention", 5, "How long we keep it",
-  "<p>Enquiries are kept while the conversation is live and for up to 24 months after, so we have context if you come back. Newsletter subscriptions are kept until you unsubscribe. Audit URL caches expire after 24 hours. Analytics follows Google's retention setting.</p>"),
+  "<p>Enquiries are kept while the conversation is live and for up to 24 months after, so we have context if you come back. Newsletter subscriptions are kept until you unsubscribe. Audit URL caches expire after 24 hours. Analytics follows Google's retention setting. Order records are kept for as long as accounting law requires.</p>"),
 
  ("rights", 6, "Your rights",
   "<p>Email <a href=\"mailto:hello@svedsolution.com\">hello@svedsolution.com</a> and we will, without argument: tell you what we hold about you, correct it, delete it, or send you a copy. Every newsletter has a one-click unsubscribe link.</p>"
@@ -2962,7 +2979,7 @@ PRIVACY_SECTIONS = [
 ]
 
 
-def sitemap_page(posts):
+def sitemap_page(posts, catalog):
     """Human-readable index of every page, mirroring sitemap.xml."""
     def links(items):
         return "".join(f'<li><a href="{u}">{t}</a></li>' for t, u in items)
@@ -3000,6 +3017,11 @@ def sitemap_page(posts):
           ("About, Values &amp; Team", "/about/"),
           ("Contact", "/contact/"),
         ])}</ul>
+      </div>
+
+      <div class="card">
+        <span class="card-num">SHOP</span>
+        <ul class="sitemap-list">{links([("Shop", "/shop/")] + [(f["name"], f'/shop/{f["slug"]}/') for f in catalog["families"]])}</ul>
       </div>
 
       <div class="card">
@@ -3129,6 +3151,10 @@ DEFAULT_KEYWORDS = ("SEO services India, GEO services, generative engine optimiz
                     "Perplexity SEO, AI visibility, technical SEO, SEO agency Kolkata")
 
 
+ROBOTS_INDEX = '<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">'
+ROBOTS_NOINDEX = '<meta name="robots" content="noindex, nofollow">'
+
+
 def render(title, desc, slug, body, schema=None, keywords=None, og_image=None):
     html = SHELL.format(title=title, desc=desc, slug=slug, keywords=keywords or DEFAULT_KEYWORDS,
                         schema=schema or ORG_SCHEMA, nav=NAV, logo=LOGO_SVG,
@@ -3193,6 +3219,9 @@ def build():
     hash_assets()
     written = []
     posts = load_posts()
+    catalog = shop_catalog.load_catalog()
+    if shop_catalog.write_js_module(catalog):
+        print("functions/_lib/shop-catalog.js regenerated from data/shop-catalog.json - commit it")
 
     def card(p):
         return (f'<a class="card card-link" href="/insights/{p["slug"]}/">'
@@ -3266,7 +3295,7 @@ def build():
         os.path.join("sitemap", "index.html"),
         render("Sitemap | Every Page on SVED Solution",
                "Complete index of svedsolution.com: services, industries, insights and resources.",
-               "sitemap/", sitemap_page(posts),
+               "sitemap/", sitemap_page(posts, catalog),
                schema=page_ld("sitemap/", "Sitemap")))))
 
     # One page per service.
@@ -3279,6 +3308,18 @@ def build():
             schema=service_ld(s), keywords=s["kw"])
         rel = os.path.join("services", s["slug"], "index.html")
         written.append((rel.replace("\\", "/"), write(rel, html)))
+
+    # Shop: listing, product pages, checkout and order pages.
+    shop_slugs = []
+    for p in shop_pages.all_pages(catalog, dict(phero=phero, cta=cta, faq=faq)):
+        schema = bundle(*p["schema_parts"], breadcrumb_schema(p["crumbs"]), faq_schema(p["faqs"]))
+        html = render(p["title"], p["desc"], p["slug"], p["body"], schema=schema)
+        if p["noindex"]:
+            assert html.count(ROBOTS_INDEX) == 1, p["slug"]
+            html = html.replace(ROBOTS_INDEX, ROBOTS_NOINDEX)
+        else:
+            shop_slugs.append(p["slug"])
+        written.append((p["rel"], write(p["rel"], html)))
 
     # Without a 404.html, Cloudflare Pages answers unknown paths with the
     # homepage and HTTP 200 — a soft 404 that lets search engines index
@@ -3329,6 +3370,9 @@ def build():
         add(f'https://svedsolution.com/services/{s["slug"]}/', "0.8", "monthly")
     for i in INDUSTRIES:
         add(f'https://svedsolution.com/{i["slug"]}/', "0.8", "monthly")
+    for slug in shop_slugs:
+        add(f"https://svedsolution.com/{slug}", "0.9" if slug == "shop/" else "0.8",
+            "weekly" if slug == "shop/" else "monthly")
     for p in posts:
         add(f'https://svedsolution.com/insights/{p["slug"]}/', "0.7", "monthly",
             p.get("updated") or p.get("date") or today)
