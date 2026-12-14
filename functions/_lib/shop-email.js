@@ -131,13 +131,17 @@ export async function sendEmail(env, msg) {
   }
 }
 
+/** Stops a Sheet cell being read as a formula (=, +, -, @, tab, CR). Numbers pass through. */
+const safeCell = v => (typeof v === 'string' && /^[=+\-@\t\r]/.test(v) ? "'" + v : v);
+
 export function sheetRow(order, event) {
   const c = order.customer;
-  return {
+  const row = {
     type: 'order', event, received: new Date().toISOString(), id: order.id, status: order.status,
     name: c.name, email: c.email, company: c.company, website: c.website, country: c.country,
     total: order.total, lines: linesText(order), method: order.payMethod, txnId: order.txnId
   };
+  return Object.fromEntries(Object.entries(row).map(([k, v]) => [k, safeCell(v)]));
 }
 
 export async function postToSheet(env, row) {
@@ -153,24 +157,37 @@ export async function postToSheet(env, row) {
 }
 
 export async function notifyNewOrder(env, order, bank, origin) {
-  await Promise.all([
-    sendEmail(env, customerOrderEmail(order, { bank, origin })),
-    sendEmail(env, ownerOrderEmail(order, ownerRecipients(env))),
-    postToSheet(env, sheetRow(order, 'order_placed'))
-  ]);
+  try {
+    await Promise.all([
+      sendEmail(env, customerOrderEmail(order, { bank, origin })),
+      sendEmail(env, ownerOrderEmail(order, ownerRecipients(env))),
+      postToSheet(env, sheetRow(order, 'order_placed'))
+    ]);
+  } catch (e) {
+    console.log('Notify failed', e.message);
+  }
 }
 
 export async function notifyPaymentSubmitted(env, order) {
-  await Promise.all([
-    sendEmail(env, ownerPaymentEmail(order, ownerRecipients(env))),
-    postToSheet(env, sheetRow(order, 'payment_submitted'))
-  ]);
+  try {
+    await Promise.all([
+      sendEmail(env, ownerPaymentEmail(order, ownerRecipients(env))),
+      postToSheet(env, sheetRow(order, 'payment_submitted'))
+    ]);
+  } catch (e) {
+    console.log('Notify failed', e.message);
+  }
 }
 
 /** Customer email for paid, completed and cancelled. Returns whether one was sent. */
 export async function notifyStatus(env, order, status, note) {
-  const build = { paid: () => paymentConfirmedEmail(order), completed: () => completedEmail(order, note), cancelled: () => cancelledEmail(order, note) }[status];
-  if (!build) return false;
-  const [sent] = await Promise.all([sendEmail(env, build()), postToSheet(env, sheetRow(order, status))]);
-  return sent;
+  try {
+    const build = { paid: () => paymentConfirmedEmail(order), completed: () => completedEmail(order, note), cancelled: () => cancelledEmail(order, note) }[status];
+    if (!build) return false;
+    const [sent] = await Promise.all([sendEmail(env, build()), postToSheet(env, sheetRow(order, status))]);
+    return sent;
+  } catch (e) {
+    console.log('Notify failed', e.message);
+    return false;
+  }
 }

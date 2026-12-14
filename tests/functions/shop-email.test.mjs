@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   customerOrderEmail, paymentConfirmedEmail, completedEmail, cancelledEmail, sendEmail,
-  notifyNewOrder, notifyPaymentSubmitted, notifyStatus, ownerRecipients
+  notifyNewOrder, notifyPaymentSubmitted, notifyStatus, ownerRecipients, sheetRow
 } from '../../functions/_lib/shop-email.js';
 import { captureFetch } from './helpers.mjs';
 
@@ -27,6 +27,7 @@ test('order email has the summary, both payment methods and escaped text', () =>
   assert.match(m.html, /\/order\/pay\/\?id=SVD-1001&amp;k=k{32}/);
   assert.match(m.html, /2 × Guest posts \(DR50\+\)/);
   assert.ok(!m.html.includes('<b>'));
+  assert.ok(m.html.includes('Asha &lt;b&gt;'));
   assert.match(m.text, /Total: \$537/);
 });
 
@@ -104,5 +105,22 @@ test('notifyStatus emails the customer for paid, completed and cancelled', async
       'Order SVD-1001 is complete',
       'Order SVD-1001 has been cancelled'
     ]);
+  } finally { cap.restore(); }
+});
+
+test('sheet rows neutralise cells that would run as formulas', () => {
+  const evil = { ...order, customer: { ...order.customer, name: '=HYPERLINK("x")' } };
+  assert.equal(sheetRow(evil, 'order_placed').name, `'=HYPERLINK("x")`);
+  assert.equal(sheetRow(order, 'order_placed').name, 'Asha <b>');
+  assert.equal(sheetRow(order, 'order_placed').total, 537);
+});
+
+test('notify functions resolve on a malformed order and never throw', async () => {
+  const cap = captureFetch();
+  try {
+    const bad = { id: 'SVD-1' };
+    await notifyNewOrder(ENV, bad, null, 'https://svedsolution.com');
+    await notifyPaymentSubmitted(ENV, bad);
+    assert.equal(await notifyStatus(ENV, bad, 'paid', ''), false);
   } finally { cap.restore(); }
 });
