@@ -1,0 +1,336 @@
+{
+ "currency": "USD",
+ "paypal_handle": "SNVSolution",
+ "categories": [
+  {"key": "links", "name": "Link building"},
+  {"key": "mentions", "name": "Brand and community mentions"},
+  {"key": "pr", "name": "PR and press releases"},
+  {"key": "content", "name": "Content writing"},
+  {"key": "local", "name": "Local SEO"},
+  {"key": "audits", "name": "Audits and consulting"}
+ ],
+ "families": [
+  {
+   "slug": "guest-posts", "name": "Guest posts", "category": "links", "unit": "per link",
+   "summary": "A new article written by our team and published on a real website in your industry, with one link to your page. You choose the minimum DR (Ahrefs Domain Rating) of the site.",
+   "included": ["A new article of about 750 words, written by our team", "One do-follow link to the page you choose", "A site at or above the DR you order", "A report with the live link", "Money back if the site is below the ordered DR when the link goes live"],
+   "provide": "The page you want linked, the anchor text and your industry.",
+   "delivery": "10–14 working days", "delivery_days": 14, "max_qty": 50,
+   "related": "/services/link-building-digital-pr/",
+   "options": [
+    {"key": "dr10", "label": "DR10+", "price": 65}, {"key": "dr20", "label": "DR20+", "price": 89},
+    {"key": "dr30", "label": "DR30+", "price": 99}, {"key": "dr40", "label": "DR40+", "price": 149},
+    {"key": "dr50", "label": "DR50+", "price": 229}, {"key": "dr60", "label": "DR60+", "price": 349}
+   ],
+   "faqs": [
+    ["What is DR?", "Domain Rating is a score from 0 to 100 that Ahrefs gives each website, based on the links pointing to it. A higher score usually means a more established site. We check the DR on the day your link goes live."],
+    ["What if the link is removed later?", "We replace it free of charge for as long as the site exists. If the site is below the DR you ordered when your link goes live, you get your money back for that link."]
+   ]
+  },
+  {
+   "slug": "niche-edits", "name": "Niche edits", "category": "links", "unit": "per link",
+   "summary": "A link to your page added to an article that is already published, already in Google and already getting visits. Faster than a new guest post, because the page already exists.",
+   "included": ["One do-follow link added to a relevant, existing article", "A short passage written to place the link naturally", "A site at or above the DR you order", "A report with the live link", "Free replacement if the link is removed"],
+   "provide": "The page you want linked, the anchor text and your industry.",
+   "delivery": "7–10 working days", "delivery_days": 10, "max_qty": 50,
+   "related": "/services/link-building-digital-pr/",
+   "options": [
+    {"key": "dr10", "label": "DR10+", "price": 65}, {"key": "dr20", "label": "DR20+", "price": 89},
+    {"key": "dr30", "label": "DR30+", "price": 99}, {"key": "dr40", "label": "DR40+", "price": 149},
+    {"key": "dr50", "label": "DR50+", "price": 229}, {"key": "dr60", "label": "DR60+", "price": 349}
+   ],
+   "faqs": [
+    ["How is a niche edit different from a guest post?", "A guest post is a new article. A niche edit adds your link to an article that already exists, so the page already has age and visits. Many link plans use both."],
+    ["Which sites do you use?", "Sites in or close to your industry, with real visitors, at or above the DR you order. We send you the live link when it is placed."]
+   ]
+  },
+  {
+   "slug": "multilingual-outreach", "name": "Multilingual outreach", "category": "links", "unit": "per link",
+   "summary": "Guest posts on websites in other languages and countries, for brands that sell outside the UK and US. Each article is written in the site's own language.",
+   "included": ["A new article written in the site's language", "One do-follow link to your page", "A site in your target country at or above the DA you order", "A report with the live link"],
+   "provide": "Your page, the anchor text and the language or country you want.",
+   "delivery": "14–21 working days", "delivery_days": 21, "max_qty": 30,
+   "related": "/services/international-seo/",
+   "options": [
+    {"key": "da10", "label": "DA10+", "price": 219}, {"key": "da20", "label": "DA20+", "price": 275},
+    {"key": "da30", "label": "DA30+", "price": 385}, {"key": "da40", "label": "DA40+", "price": 495},
+    {"key": "da50", "label": "DA50+", "price": 599}
+   ],
+   "faqs": [
+    ["Which languages do you cover?", "Tell us the country or language when you order. If we cannot place a link there, we tell you before any work starts and refund that line in full."],
+    ["Why DA and not DR?", "Many sites outside the UK and US are measured by Moz Domain Authority (DA) rather than Ahrefs DR, so we price these placements by DA."]
+   ]
+  },
+  {
+   "slug": "link-building-packages", "name": "Link building packages", "category": "links", "unit": "per package",
+   "summary": "A done-for-you mix of links, planned around your pages and placed over a few weeks. A package costs less than buying the same links one by one.",
+   "included": ["A link plan: which pages to point to and which anchor text to use", "Guest posts and niche edits in the DR range shown for each package", "AI packages add listicle placements and Reddit or forum mentions", "A report with every live link"],
+   "provide": "Your main pages, preferred anchor text and your industry.",
+   "delivery": "21–30 working days", "delivery_days": 30, "max_qty": 10,
+   "related": "/services/link-building-digital-pr/",
+   "options": [
+    {"key": "starter", "label": "Starter: 5 links, DR30–50", "price": 549},
+    {"key": "growth", "label": "Growth: 10 links, DR30–60", "price": 1099},
+    {"key": "growth-ai", "label": "Growth + AI: 10 links, 2 listicles, 10 Reddit mentions", "price": 1649},
+    {"key": "authority", "label": "Authority: 15 links, DR40–60", "price": 2999},
+    {"key": "authority-ai", "label": "Authority + AI: 15 links, 4 listicles, 10 Reddit and 10 forum mentions", "price": 3999}
+   ],
+   "faqs": [
+    ["Why buy a package instead of single links?", "A package costs less than the same links bought one by one, and we plan the pages and anchor text for you so the links look natural."],
+    ["What do the AI packages add?", "Mentions in places AI tools often read: \"best of\" lists, Reddit and forums. They help AI tools such as ChatGPT recognise your brand. No one can guarantee an AI tool will mention you."]
+   ]
+  },
+  {
+   "slug": "listicle-placements", "name": "Listicle placements", "category": "mentions", "unit": "per placement",
+   "summary": "Your brand added to a \"best of\" list article on a relevant website, for example \"best CRM tools for small businesses\". AI tools often read these lists when they recommend brands.",
+   "included": ["Your brand added to a relevant list article", "A short description of your brand, written by us and approved by you", "A link to your site where the publisher allows it", "A report with the live page"],
+   "provide": "Your brand name, a one-line description and the page to link to.",
+   "delivery": "14 working days", "delivery_days": 14, "max_qty": 20,
+   "related": "/services/ai-citation-entity-building/",
+   "options": [{"key": "placement", "label": "One placement", "price": 279}],
+   "faqs": [
+    ["Will this make ChatGPT recommend us?", "It can help, because AI tools often read list articles. No one can guarantee an AI tool will mention your brand."],
+    ["Do we approve the wording?", "Yes. We send the description for your approval before it is published."]
+   ]
+  },
+  {
+   "slug": "brand-review-placements", "name": "Brand review placements", "category": "mentions", "unit": "per placement",
+   "summary": "A review of your product or service published on a relevant website, written by our team in a fair, factual tone.",
+   "included": ["A review article of about 600 words", "A link to your site", "You check the facts before it is published", "A report with the live page"],
+   "provide": "Product details, the key facts and the page to link to.",
+   "delivery": "14 working days", "delivery_days": 14, "max_qty": 20,
+   "related": "/services/ai-citation-entity-building/",
+   "options": [{"key": "review", "label": "One review", "price": 279}],
+   "faqs": [
+    ["Is the review honest?", "It describes your product as it is, using the facts you give us. It does not invent customer quotes or ratings."],
+    ["Can we approve it first?", "Yes. You check the facts before it goes live."]
+   ]
+  },
+  {
+   "slug": "reddit-mentions", "name": "Reddit mentions", "category": "mentions", "unit": "per 10 mentions",
+   "summary": "Ten helpful comments in relevant Reddit threads that mention your brand where it genuinely answers the question. AI tools and Google both read Reddit.",
+   "included": ["10 comments in relevant threads", "Posted from established accounts", "Written to help the reader first", "A report with a link to every comment"],
+   "provide": "Your brand name, what you sell and any subreddits to avoid.",
+   "delivery": "14–21 working days", "delivery_days": 21, "max_qty": 10,
+   "related": "/services/ai-citation-entity-building/",
+   "options": [{"key": "pack10", "label": "10 mentions", "price": 449}],
+   "faqs": [
+    ["Is this allowed on Reddit?", "We only comment where your product genuinely answers the question, and we follow each subreddit's rules. Comments that read as adverts get removed, so we do not write them."],
+    ["Do comments include links?", "Only where the subreddit allows links. Most mentions are your brand name without a link."]
+   ]
+  },
+  {
+   "slug": "forum-mentions", "name": "Forum mentions", "category": "mentions", "unit": "per 10 mentions",
+   "summary": "Ten helpful replies on industry forums and question-and-answer sites that mention your brand where it fits the question.",
+   "included": ["10 replies on relevant forums and Q&A sites", "Written to answer the question first", "A report with a link to every reply"],
+   "provide": "Your brand name, what you sell and the topics you want covered.",
+   "delivery": "14–21 working days", "delivery_days": 21, "max_qty": 10,
+   "related": "/services/ai-citation-entity-building/",
+   "options": [{"key": "pack10", "label": "10 mentions", "price": 449}],
+   "faqs": [
+    ["Which forums do you use?", "Forums and Q&A sites that are active in your industry. We send the list with the report."],
+    ["Do replies include links?", "Only where the forum allows them."]
+   ]
+  },
+  {
+   "slug": "reddit-forum-mentions", "name": "Reddit and forum mentions", "category": "mentions", "unit": "per pack",
+   "summary": "Ten Reddit comments and ten forum replies in one order, for less than buying them separately.",
+   "included": ["10 Reddit comments in relevant threads", "10 replies on industry forums or Q&A sites", "A report with a link to every mention"],
+   "provide": "Your brand name, what you sell, and any threads or subreddits to use or avoid.",
+   "delivery": "21 working days", "delivery_days": 21, "max_qty": 10,
+   "related": "/services/ai-citation-entity-building/",
+   "options": [{"key": "pack20", "label": "10 Reddit + 10 forum mentions", "price": 799}],
+   "faqs": [
+    ["Why combine them?", "AI tools read both Reddit and forums. Buying both together costs $799 instead of $898."],
+    ["Can we choose the threads?", "Yes. Send threads or subreddits to use or avoid. Otherwise we choose them and send the list with the report."]
+   ]
+  },
+  {
+   "slug": "press-releases", "name": "Press releases", "category": "pr", "unit": "per release",
+   "summary": "A press release written by our team and published through online news distribution. You choose how wide the distribution goes.",
+   "included": ["A release of up to 400 words, written by us and approved by you", "Distribution at the level you choose", "A report with the pages where it was published"],
+   "provide": "Your news, a quote from a spokesperson and your logo.",
+   "delivery": "3–7 working days", "delivery_days": 7, "max_qty": 10,
+   "related": "/services/link-building-digital-pr/",
+   "options": [
+    {"key": "basic", "label": "Basic: writing and online distribution", "price": 99},
+    {"key": "pro", "label": "Pro: wider news syndication", "price": 279},
+    {"key": "premium", "label": "Premium: US national newswire", "price": 899}
+   ],
+   "faqs": [
+    ["Will a press release get us news coverage?", "Distribution publishes the release on news and business sites. Journalists writing their own story about it is not guaranteed at any level."],
+    ["Can you send a release we have written?", "Yes. We edit it for length and clarity, then distribute it."]
+   ]
+  },
+  {
+   "slug": "content-syndication", "name": "Content syndication", "category": "pr", "unit": "per article",
+   "summary": "An article you have already published, republished on 100 or more websites, with a link back to your original.",
+   "included": ["Republishing on 100 or more websites", "A link back to your original article where the site allows it", "A report listing every page"],
+   "provide": "The article, or the address of the page it is on.",
+   "delivery": "5 working days", "delivery_days": 5, "max_qty": 20,
+   "related": "/services/link-building-digital-pr/",
+   "options": [{"key": "article", "label": "One article", "price": 79}],
+   "faqs": [
+    ["Will republishing hurt our original page?", "Copies link back to your original, which helps search engines see where the article came from."],
+    ["Can we syndicate a press release?", "Yes, once it is published on your own site."]
+   ]
+  },
+  {
+   "slug": "digital-pr-campaigns", "name": "Digital PR campaigns", "category": "pr", "unit": "per campaign",
+   "summary": "A news story built around your brand, such as a survey, data study or expert comment, pitched to journalists to earn links from news sites.",
+   "included": ["A story idea agreed with you", "The research or data behind the story", "Pitching to journalists in your market", "A report with every piece of coverage and link"],
+   "provide": "Your brand, any data you can share and a spokesperson.",
+   "delivery": "6–8 weeks", "delivery_days": 40, "max_qty": 3,
+   "related": "/services/link-building-digital-pr/",
+   "options": [
+    {"key": "starter", "label": "Starter: 5+ news links", "price": 3499},
+    {"key": "national", "label": "National: 10+ news links", "price": 5999},
+    {"key": "viral", "label": "Viral: 20+ news links", "price": 8999}
+   ],
+   "faqs": [
+    ["What if the campaign earns fewer links than the package says?", "You are refunded for the links not delivered, as our order terms set out."],
+    ["Which news sites?", "Sites that cover your industry and your market. We agree the target publications with you at the start."]
+   ]
+  },
+  {
+   "slug": "blog-posts", "name": "Blog posts", "category": "content", "unit": "per post",
+   "summary": "A 1,000-word blog post written for your readers and for search, ready to publish.",
+   "included": ["1,000 words on the topic and keyword you choose", "Headings, a meta title and a meta description", "Standard: written by an SEO writer. Expert: written by a specialist in your field, with sources", "One free round of edits"],
+   "provide": "The topic, the main keyword and who the post is for.",
+   "delivery": "5–7 working days", "delivery_days": 7, "max_qty": 50,
+   "related": "/services/content-strategy/",
+   "options": [
+    {"key": "standard", "label": "Standard", "price": 79},
+    {"key": "expert", "label": "Expert", "price": 149}
+   ],
+   "faqs": [
+    ["Is the writing done by AI?", "We use AI tools for research and first drafts. Every post is edited and checked by a person before you get it."],
+    ["Can we ask for changes?", "Yes. One round of edits is included."]
+   ]
+  },
+  {
+   "slug": "website-copy", "name": "Website copy", "category": "content", "unit": "per page",
+   "summary": "Copy for one page of your website, up to 1,000 words, written to explain what you offer and turn visitors into enquiries.",
+   "included": ["Up to 1,000 words for one page", "Headings, a meta title and a meta description", "Written around one main keyword", "One free round of edits"],
+   "provide": "What the page is for, the main keyword and notes on your brand.",
+   "delivery": "5–7 working days", "delivery_days": 7, "max_qty": 30,
+   "related": "/services/content-strategy/",
+   "options": [
+    {"key": "standard", "label": "Standard", "price": 89},
+    {"key": "expert", "label": "Expert", "price": 169}
+   ],
+   "faqs": [
+    ["Which pages can you write?", "Home, service, product, about and landing pages. One order line is one page."],
+    ["Do you upload the copy?", "We send it as a document. Uploading is not included."]
+   ]
+  },
+  {
+   "slug": "local-citations", "name": "Local citations", "category": "local", "unit": "per pack",
+   "summary": "Your business name, address and phone number listed on local directories, written the same way on every one. Google uses these listings to confirm where you are.",
+   "included": ["Listings on the number of directories you choose", "Name, address, phone and hours entered exactly as you give them", "A report with every live listing"],
+   "provide": "Your exact business name, address, phone number, opening hours and website.",
+   "delivery": "7–14 working days", "delivery_days": 14, "max_qty": 10,
+   "related": "/services/local-seo/",
+   "options": [
+    {"key": "c50", "label": "50 citations", "price": 79},
+    {"key": "c100", "label": "100 citations", "price": 119},
+    {"key": "c300", "label": "300 citations", "price": 279}
+   ],
+   "faqs": [
+    ["Which countries?", "UK and US directories. Tell us the country when you order."],
+    ["How long do listings take to appear?", "Most go live within 14 working days. Some directories review listings before they publish them."]
+   ]
+  },
+  {
+   "slug": "google-business-profile-optimisation", "name": "Google Business Profile optimisation", "category": "local", "unit": "per location",
+   "summary": "We complete and tidy up your Google Business Profile so it shows the right information in Google Search and Maps.",
+   "included": ["Categories, services, description and hours set up correctly", "Photos and business details checked", "5 posts written for your profile", "A short list of next steps for getting reviews"],
+   "provide": "Manager access to your profile.",
+   "delivery": "5 working days", "delivery_days": 5, "max_qty": 10,
+   "related": "/services/local-seo/",
+   "options": [{"key": "location", "label": "One location", "price": 249}],
+   "faqs": [
+    ["Do you need our login?", "No. You add us as a manager of the profile, and you can remove us at any time."],
+    ["Can you get us into the map results?", "Setting the profile up properly helps. Map positions also depend on distance and reviews, so no one can promise a position."]
+   ]
+  },
+  {
+   "slug": "location-landing-pages", "name": "Location landing pages", "category": "local", "unit": "per page",
+   "summary": "A page for one town, city or area you serve, written so local customers and Google can see you work there.",
+   "included": ["Up to 800 words for one location", "Meta title, meta description and local business markup", "One free round of edits"],
+   "provide": "The location, the services you offer there and the main keyword.",
+   "delivery": "5 working days", "delivery_days": 5, "max_qty": 30,
+   "related": "/services/local-seo/",
+   "options": [{"key": "page", "label": "One page", "price": 179}],
+   "faqs": [
+    ["Can we order pages for many cities?", "Yes. Each page is written for its own location, so they are not copies of each other."],
+    ["Do you publish the page?", "We send the copy and the markup. Publishing is not included."]
+   ]
+  },
+  {
+   "slug": "seo-audit", "name": "SEO audit", "category": "audits", "unit": "per site",
+   "summary": "A review of your website's technical health, content and search basics, with a list of fixes in order of importance. For sites of up to 100 pages.",
+   "included": ["Technical, on-page and content review", "A check of how easily AI tools can read your site", "Fixes listed in order of importance, in plain English", "A 30-minute call to walk through it"],
+   "provide": "Your website address, and Search Console access if you have it.",
+   "delivery": "5 working days", "delivery_days": 5, "max_qty": 5,
+   "related": "/services/technical-seo/",
+   "options": [{"key": "site", "label": "Sites up to 100 pages", "price": 499}],
+   "faqs": [
+    ["What if our site has more than 100 pages?", "Choose the technical SEO audit, which covers sites of 100 to 2,000 pages."],
+    ["Do you fix the problems too?", "The audit lists the fixes. We can make them for you as a separate order or as monthly work."]
+   ]
+  },
+  {
+   "slug": "technical-seo-audit", "name": "Technical SEO audit", "category": "audits", "unit": "per site",
+   "summary": "A detailed technical review for larger sites: crawling, indexing, speed, site structure and markup, with a fix list your developers can work from.",
+   "included": ["A full crawl of up to 2,000 pages", "Indexing, speed, structure and markup checks", "A fix list in order of importance, with examples", "A 45-minute call with your team"],
+   "provide": "Your website address and Search Console access.",
+   "delivery": "10 working days", "delivery_days": 10, "max_qty": 5,
+   "related": "/services/technical-seo/",
+   "options": [{"key": "site", "label": "Sites of 100 to 2,000 pages", "price": 1299}],
+   "faqs": [
+    ["Our site has more than 2,000 pages. Can you audit it?", "Yes, but it needs a custom quote. Book a call or email us."],
+    ["Can you work with our developers?", "Yes. The fix list is written for developers, and the call is a good time for their questions."]
+   ]
+  },
+  {
+   "slug": "ai-visibility-audit-report", "name": "AI visibility audit", "category": "audits", "unit": "per brand",
+   "summary": "We ask ChatGPT, Perplexity and Gemini the questions your buyers ask, record which brands they name, and show what to change so yours is named more often.",
+   "included": ["Answers to 10 buyer questions, tested on ChatGPT, Perplexity and Gemini", "Which brands and sources the answers use", "A check of how easily AI tools can read your site", "A list of changes in order of importance"],
+   "provide": "Your brand, up to 3 competitors and 10 questions your buyers ask.",
+   "delivery": "5 working days", "delivery_days": 5, "max_qty": 5,
+   "related": "/ai-visibility-audit/",
+   "options": [{"key": "report", "label": "One brand", "price": 349}],
+   "faqs": [
+    ["How is this different from the free check?", "The free check tests your website in about a minute. This audit tests what AI tools actually say about your brand and your competitors."],
+    ["Can you guarantee AI tools will mention us afterwards?", "No. No one controls what AI tools say. The audit shows what affects it and what to do next."]
+   ]
+  },
+  {
+   "slug": "keyword-research", "name": "Keyword research and content plan", "category": "audits", "unit": "per site",
+   "summary": "A list of the searches worth targeting for your business, grouped by topic, and a 3-month plan of pages and posts to write.",
+   "included": ["A keyword list with monthly searches and difficulty", "Keywords grouped into topics and matched to pages", "A 3-month content plan with titles", "One market: UK or US"],
+   "provide": "Your website address, your main services and your market.",
+   "delivery": "7 working days", "delivery_days": 7, "max_qty": 5,
+   "related": "/services/semantic-on-page-seo/",
+   "options": [{"key": "plan", "label": "3-month plan", "price": 299}],
+   "faqs": [
+    ["Which tools do you use?", "Semrush and Google Search Console, plus Ahrefs where needed."],
+    ["Can you write the content too?", "Yes. Order blog posts or website copy, or ask us about monthly content work."]
+   ]
+  },
+  {
+   "slug": "seo-consulting-hour", "name": "SEO consulting", "category": "audits", "unit": "per hour",
+   "summary": "Time with an experienced SEO strategist for a site review, a second opinion or training for your team. Buy the number of hours you need.",
+   "included": ["A video call at a time that suits you", "A recording and a written summary of actions", "Answers to follow-up questions by email"],
+   "provide": "Your questions and your website address before the call.",
+   "delivery": "Booked within 3 working days", "delivery_days": 3, "max_qty": 20,
+   "related": "/services/seo-consulting/",
+   "options": [{"key": "hour", "label": "One hour", "price": 30}],
+   "faqs": [
+    ["How do we book the time?", "After we confirm your payment, we email you a booking link."],
+    ["What can we cover in an hour?", "One problem looked at properly, such as why a page is not ranking or whether a plan will work. Send your questions first so the hour goes on answers."]
+   ]
+  }
+ ]
+}
