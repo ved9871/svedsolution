@@ -73,7 +73,8 @@
     return api('/api/orders' + (filter.value ? '?status=' + encodeURIComponent(filter.value) : ''))
       .then(function (j) { login.hidden = true; panel.hidden = false; render(j.orders || [], j.duplicates || {}); })
       .catch(function (e) {
-        if (e.status === 401) { setToken(''); panel.hidden = true; login.hidden = false; loginErr.textContent = 'Unauthorised. Check the password.'; }
+        if (!login.hidden) { setToken(''); loginErr.textContent = e.status === 401 ? 'Unauthorised. Check the password.' : 'Could not sign in: ' + e.message; }
+        else if (e.status === 401) { setToken(''); panel.hidden = true; login.hidden = false; loginErr.textContent = 'Unauthorised. Check the password.'; }
         else { err.textContent = e.message; }
       });
   }
@@ -95,7 +96,8 @@
     var tr = b.closest('tr');
     var id = tr.getAttribute('data-id');
     var status = b.getAttribute('data-status');
-    if (status === 'cancelled' && !window.confirm('Cancel order ' + id + '? The customer will be emailed.')) return;
+    var what = b.textContent.trim();
+    if (!window.confirm((status === 'cancelled' ? 'Cancel order ' + id : 'Mark ' + id + ' as ' + what) + '? The customer will be emailed.')) return;
     var note = (tr.querySelector('textarea') || { value: '' }).value.trim();
     b.disabled = true;
     api('/api/orders/status', { id: id, status: status, note: note })
