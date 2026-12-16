@@ -2938,7 +2938,7 @@ TERMS_SECTIONS = [
 PRIVACY_SECTIONS = [
  ("collect", 1, "What we collect",
   "<p><strong>When you submit a form.</strong> Your name, email address, website, phone number if you give it, and whatever you write in the message field. Nothing more.</p>"
-  "<p><strong>When you place an order.</strong> Your name, email address, company or project name, website, country, the services you order with any instructions, and the PayPal transaction ID or bank transfer reference you give us. We never see your card details or bank login.</p>"
+  "<p><strong>When you place an order.</strong> Your name, email address, company or project name, website, country, the services you order with any instructions, and the PayPal transaction ID you give us. We never see your card details or PayPal login.</p>"
   "<p><strong>When you run the free AI visibility check.</strong> Your name, your email address, the website you enter and the score it gets. We fetch that site's public pages to score them, and keep the result for 24 hours so a repeat check is fast. We use your details to send you the result and to follow up about it.</p><p><strong>If you tick the newsletter box.</strong> We add your email address to our AI news list, with the date and the wording you agreed to. The box is optional and unticked by default; leaving it empty means we will not send you marketing email.</p>"
   "<p><strong>When you browse.</strong> Google Analytics 4 records anonymised, aggregated usage &mdash; pages viewed, approximate region, device type, referrer. We do not use it to identify individuals.</p>"),
 
@@ -2954,7 +2954,7 @@ PRIVACY_SECTIONS = [
   "<li><strong>Resend</strong> &mdash; transactional email delivery</li>"
   "<li><strong>Google Workspace and Google Sheets</strong> &mdash; where enquiries are received and recorded, and where order details are kept</li>"
   "<li><strong>Cal.com</strong> &mdash; call booking, if you book one</li>"
-  "<li><strong>PayPal</strong> and <strong>your own bank</strong> &mdash; they handle the payment when you pay for an order by PayPal or bank transfer; we only see the transaction ID or reference you give us</li>"
+  "<li><strong>PayPal</strong> &mdash; the payment processor. It handles the payment when you pay for an order; we only see the transaction ID you give us</li>"
   "</ul>"
   "<p>Each holds only what it needs to do its job.</p>"),
 

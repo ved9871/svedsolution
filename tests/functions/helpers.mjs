@@ -37,6 +37,3 @@ export function post(path, body, headers = {}) {
 export function get(path, headers = {}) {
   return new Request('https://shop.test' + path, { headers });
 }
-
-// Made-up details. Real bank details never appear in the repository.
-export const BANK_US = 'Account holder: TEST HOLDER\nMethod: ACH\nRouting number: 000000000\nAccount number: 0000000000';

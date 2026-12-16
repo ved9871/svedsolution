@@ -1,6 +1,6 @@
 /**
- * POST /api/order/pay  {id, k, method: 'paypal'|'bank', txnId}
- * Records the PayPal transaction ID or bank transfer reference for the owner to check.
+ * POST /api/order/pay  {id, k, txnId}
+ * Records the PayPal transaction ID for the owner to check. The method is always PayPal.
  */
 import { json, getKv, rateLimit, loadForCustomer, saveOrder, cleanTxnId } from '../../_lib/shop.js';
 import { notifyPaymentSubmitted } from '../../_lib/shop-email.js';
@@ -19,9 +19,9 @@ export async function onRequestPost({ request, env }) {
   if (!['awaiting_payment', 'payment_submitted'].includes(order.status)) return json({ ok: true, status: order.status });
 
   const txn = cleanTxnId(d.txnId);
-  if (!txn) return json({ error: 'Please enter the transaction ID or transfer reference exactly as shown: 6 to 40 letters and numbers.' }, 400);
+  if (!txn) return json({ error: 'Please enter the PayPal transaction ID exactly as shown: 6 to 40 letters and numbers.' }, 400);
 
-  const method = d.method === 'bank' ? 'bank' : 'paypal';
+  const method = 'paypal';
   // Same details again (a double click or a replay): nothing to save or send.
   if (order.status === 'payment_submitted' && order.txnId === txn && order.payMethod === method) {
     return json({ ok: true, status: order.status });

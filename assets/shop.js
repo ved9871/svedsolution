@@ -67,26 +67,14 @@
   /* ---------- Payment step (checkout and /order/pay/) ---------- */
   function showPay(host, o) {
     var step = host.querySelector('#pay-step');
-    var bank = o.bank ? '<div class="pay-panel" id="pay-bank" hidden>'
-      + '<h3>Bank transfer (' + esc(o.bank.region) + ')</h3><dl class="bank-lines">'
-      + o.bank.lines.map(function (l) {
-        var i = l.indexOf(':');
-        return i > 0 ? '<div><dt>' + esc(l.slice(0, i)) + '</dt><dd>' + esc(l.slice(i + 1).trim()) + '</dd></div>'
-          : '<div><dd>' + esc(l) + '</dd></div>';
-      }).join('')
-      + '</dl><p>Amount: <strong>' + money(o.total) + ' USD</strong>. Payment reference: <strong>' + esc(o.id) + '</strong>.</p></div>' : '';
     step.innerHTML = '<div class="card pay-card">'
       + '<p class="eyebrow">Order ' + esc(o.id) + '</p><h2>Pay ' + money(o.total) + '</h2>'
-      + (o.bank ? '<div class="pay-tabs" role="tablist">'
-        + '<button type="button" role="tab" aria-selected="true" data-tab="paypal">PayPal</button>'
-        + '<button type="button" role="tab" aria-selected="false" data-tab="bank">Bank transfer</button></div>' : '')
       + '<div class="pay-panel" id="pay-paypal">'
       + '<a class="btn btn-primary btn-lg pay-paypal" href="' + esc(o.payLink) + '" target="_blank" rel="noopener">Pay ' + money(o.total) + ' with PayPal</a>'
       + '<p>Or scan with your phone:</p><div class="pay-qr" id="pay-qr"></div>'
       + '<p class="faint">Please write <strong>' + esc(o.id) + '</strong> in the PayPal note so we can match your payment.</p></div>'
-      + bank
       + '<form id="pay-form" class="pay-confirm" novalidate>'
-      + '<label class="shop-field">Transaction ID or transfer reference<input name="txn" required maxlength="40" autocomplete="off" placeholder="For example 5TY05013RG002845M"></label>'
+      + '<label class="shop-field">PayPal transaction ID<input name="txn" required maxlength="40" autocomplete="off" placeholder="For example 5TY05013RG002845M"></label>'
       + '<button class="btn btn-primary" type="submit">Confirm payment</button><p class="form-error" role="alert"></p>'
       + '<p class="faint">Paying later? We have emailed you a link back to this step.</p></form></div>';
     step.hidden = false;
@@ -100,26 +88,14 @@
       } catch (e) { /* the button still works */ }
     }
 
-    var method = 'paypal';
-    Array.prototype.forEach.call(step.querySelectorAll('[data-tab]'), function (tab) {
-      tab.addEventListener('click', function () {
-        method = tab.getAttribute('data-tab');
-        Array.prototype.forEach.call(step.querySelectorAll('[data-tab]'), function (t) {
-          t.setAttribute('aria-selected', String(t === tab));
-        });
-        step.querySelector('#pay-paypal').hidden = method !== 'paypal';
-        var b = step.querySelector('#pay-bank'); if (b) b.hidden = method !== 'bank';
-      });
-    });
-
     var form = step.querySelector('#pay-form');
     var err = form.querySelector('.form-error');
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var txn = form.elements.txn.value.trim();
-      if (txn.replace(/\s+/g, '').length < 6) { err.textContent = 'Please enter the transaction ID or transfer reference.'; return; }
+      if (txn.replace(/\s+/g, '').length < 6) { err.textContent = 'Please enter your PayPal transaction ID.'; return; }
       var btn = form.querySelector('button'); btn.disabled = true; err.textContent = '';
-      postJSON('/api/order/pay', { id: o.id, k: o.key, method: method, txnId: txn })
+      postJSON('/api/order/pay', { id: o.id, k: o.key, txnId: txn })
         .then(function () {
           location.href = '/order/received/?id=' + encodeURIComponent(o.id) + '&k=' + encodeURIComponent(o.key);
         })
@@ -236,7 +212,7 @@
           basket = []; writeBasket(basket);
           (window.dataLayer = window.dataLayer || []).push({ event: 'order_placed', order_id: j.id, value: j.total, currency: 'USD' });
           form.hidden = true;
-          showPay(app, { id: j.id, key: j.key, total: j.total, payLink: j.payLink, bank: j.bank });
+          showPay(app, { id: j.id, key: j.key, total: j.total, payLink: j.payLink });
         })
         .catch(function (x) { err.textContent = x.message; btn.disabled = false; btn.textContent = 'Place order'; });
     });
@@ -284,7 +260,7 @@
           return;
         }
         loading.hidden = true;
-        showPay(app, { id: o.id, key: k, total: o.total, payLink: o.payLink, bank: j.bank });
+        showPay(app, { id: o.id, key: k, total: o.total, payLink: o.payLink });
       })
       .catch(function () {
         loading.innerHTML = 'We couldn’t find that order. Check the link in your email, or contact <a href="mailto:hello@svedsolution.com">hello@svedsolution.com</a>.';

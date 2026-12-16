@@ -2,13 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as orderApi from '../../functions/api/order/index.js';
 import * as payApi from '../../functions/api/order/pay.js';
-import { fakeKV, captureFetch, post, get, BANK_US } from './helpers.mjs';
+import { fakeKV, captureFetch, post, get } from './helpers.mjs';
 
 const valid = {
   lines: [{ sku: 'guest-posts:dr50', qty: 2, target: 'https://acme.example/a', instructions: '' }, { sku: 'blog-posts:standard', qty: 1 }],
   name: 'Asha', email: 'asha@example.com', company: 'Acme', website: 'acme.example', country: 'US', notes: '', terms: true
 };
-const envFor = (kv, extra = {}) => ({ LEADS_KV: kv, SHEET_WEBHOOK_URL: 'https://sheet.test/hook', BANK_DETAILS_US: BANK_US, ...extra });
+const envFor = (kv, extra = {}) => ({ LEADS_KV: kv, SHEET_WEBHOOK_URL: 'https://sheet.test/hook', ...extra });
 
 async function place(kv, body = valid, env = envFor(kv), ip) {
   const res = await orderApi.onRequestPost({ request: post('/api/order', body, ip ? { 'cf-connecting-ip': ip } : {}), env });
@@ -23,7 +23,7 @@ test('POST /api/order stores the order with server-side prices', async () => {
     assert.equal(body.id, 'SVD-1001');
     assert.equal(body.total, 458);
     assert.equal(body.payLink, 'https://paypal.me/SNVSolution/458USD');
-    assert.equal(body.bank.region, 'US');
+    assert.ok(!('bank' in body), 'no bank field in the order response');
     assert.match(body.key, /^[a-f0-9]{32}$/);
     const saved = JSON.parse(kv.store.get('order:SVD-1001'));
     assert.equal(saved.lines[0].unit, 229);
@@ -71,14 +71,15 @@ test('GET /api/order returns the summary only with the right key', async () => {
     const j = await ok.json();
     assert.equal(ok.status, 200);
     assert.equal(j.order.total, 537);
-    assert.equal(j.bank.region, 'US');
+    assert.ok(!('bank' in j), 'no bank field in the order summary');
+    assert.ok(!/bank|routing|account number/i.test(JSON.stringify(j)));
     assert.ok(!JSON.stringify(j).includes('asha@example.com'));
     const bad = await orderApi.onRequestGet({ request: get(`/api/order?id=${body.id}&k=wrong`), env: envFor(kv) });
     assert.equal(bad.status, 404);
   } finally { cap.restore(); }
 });
 
-test('POST /api/order/pay records the reference and notifies the owner', async () => {
+test('POST /api/order/pay records the PayPal ID and notifies the owner', async () => {
   const kv = fakeKV(); const cap = captureFetch();
   try {
     const { body } = await place(kv);
@@ -88,7 +89,7 @@ test('POST /api/order/pay records the reference and notifies the owner', async (
     assert.equal((await res.json()).status, 'payment_submitted');
     const saved = JSON.parse(kv.store.get(`order:${body.id}`));
     assert.equal(saved.txnId, 'ABC123XYZ');
-    assert.equal(saved.payMethod, 'bank');
+    assert.equal(saved.payMethod, 'paypal', 'any submitted method is stored as paypal');
     assert.equal(saved.history.at(-1).status, 'payment_submitted');
     assert.ok(cap.calls.slice(before).some(c => c.url === 'https://api.resend.com/emails'));
   } finally { cap.restore(); }

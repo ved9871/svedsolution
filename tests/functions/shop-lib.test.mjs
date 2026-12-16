@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  priceLines, validateCustomer, payLink, cleanTxnId, canTransition, bankDetailsFor,
+  priceLines, validateCustomer, payLink, cleanTxnId, canTransition,
   addWorkingDays, createOrder, loadForCustomer, publicOrder, ShopError, money, safeEqual
 } from '../../functions/_lib/shop.js';
-import { fakeKV, BANK_US } from './helpers.mjs';
+import { fakeKV } from './helpers.mjs';
 
 const customer = { name: 'Asha', email: 'asha@example.com', country: 'US', company: '', website: '', notes: '' };
 
@@ -77,14 +77,9 @@ test('status transitions follow the order lifecycle', () => {
   assert.ok(!canTransition('paid', 'nonsense'));
 });
 
-test('bankDetailsFor picks the customer region, falls back, or returns null', () => {
-  const env = { BANK_DETAILS_US: BANK_US };
-  assert.equal(bankDetailsFor('US', env).region, 'US');
-  assert.equal(bankDetailsFor('US', env).lines.length, 4);
-  assert.equal(bankDetailsFor('UK', env).region, 'US');
-  assert.equal(bankDetailsFor('UK', { ...env, BANK_DETAILS_UK: 'Sort code: 00-00-00' }).region, 'UK');
-  assert.equal(bankDetailsFor('Other', { BANK_DETAILS_UK: 'Sort code: 00-00-00' }).region, 'UK');
-  assert.equal(bankDetailsFor('US', {}), null);
+test('shop library has no bank-detail helper', async () => {
+  const lib = await import('../../functions/_lib/shop.js');
+  assert.equal(lib.bankDetailsFor, undefined);
 });
 
 test('addWorkingDays skips weekends', () => {

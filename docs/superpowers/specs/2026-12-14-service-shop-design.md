@@ -15,7 +15,7 @@ confirms payments and completes orders from a private page.
 |---|---|
 | Fulfilment | All work done in-house. FatJoe's list is a catalogue reference only. |
 | Pricing | USD only, every price below the average of published US/UK prices (approved list below). |
-| Payment | Two manual methods: paypal.me/SNVSolution (link + QR) and bank transfer to the owner's Skydo receiving accounts (US ACH; UK when configured). Customer enters the PayPal transaction ID or the transfer reference. No payment API. |
+| Payment | PayPal only: paypal.me/SNVSolution (link + QR). The customer enters the PayPal transaction ID. No bank details are shown or sent anywhere. No payment API. |
 | Confirmation | Private orders page with buttons; customer emails sent automatically. |
 | Build | Inside the existing site: build.py generates pages, Pages Functions handle orders. |
 | Product pages | 22 pages, one per product family, with option selectors. |
@@ -95,19 +95,11 @@ checkout, order and admin pages do not.
    the browser by a self-hosted MIT library), the instruction to put the order number in
    the PayPal note, and a transaction ID field. Confirm sends the ID; the page moves to
    `/order/received/`.
-5. Bank transfer, shown as a second tab on the same step: the receiving account details
-   for the customer's country (US: ACH; UK: UK account; Other: US ACH), the exact
-   amount, and the order number as the payment reference. The customer then enters
-   their transfer reference instead of a PayPal transaction ID.
-6. Leaving before paying keeps the order as Awaiting payment; the confirmation email
-   carries both payment methods and a link to `/order/pay/` to enter the ID later.
+5. Leaving before paying keeps the order as Awaiting payment; the confirmation email
+   carries the PayPal link and a link to `/order/pay/` to enter the ID later.
 
-Bank details are never stored in the repository. The order Function reads them from
-two Cloudflare secrets, `BANK_DETAILS_US` and `BANK_DETAILS_UK` (multi-line text: account
-holder, method, routing or sort code, account number, bank name, address, currency),
-which the owner enters in Cloudflare. A method whose secret is missing is not offered;
-if neither is set, only PayPal is shown. The details are returned only on the payment
-step of an existing order, never on a public page.
+PayPal is the only payment method. No bank details exist in the repository, the settings
+or any page, API response or email.
 
 The order number is pushed to the GTM dataLayer as an `order_placed` event with the total.
 
@@ -116,7 +108,7 @@ The order number is pushed to the GTM dataLayer as an `order_placed` event with 
 Order record (Workers KV, key `order:<id>`):
 id, key (random, for customer links), created, status, customer {name, email, company,
 website, country}, lines [{sku, name, option, qty, unit, subtotal, target, instructions}],
-total, currency "USD", payLink, payMethod ("paypal" or "bank"), txnId, history [{at, status, note}].
+total, currency "USD", payLink, payMethod (always "paypal"), txnId, history [{at, status, note}].
 
 Order numbers: `SVD-1001` upwards from a KV counter, with an existence check and retry.
 
@@ -126,8 +118,8 @@ Statuses: `awaiting_payment` → `payment_submitted` → `paid` (in progress) �
 Endpoints (Pages Functions):
 - `POST /api/order`: create. Validates fields, SKUs and quantities; rate-limited like the
   contact form.
-- `POST /api/order/pay`: id + key + method + transaction ID or transfer reference → `payment_submitted`.
-- `GET /api/order?id=&k=`: order summary for the received and pay pages (requires key), plus bank details for the customer's country when configured.
+- `POST /api/order/pay`: id + key + PayPal transaction ID (the method is always PayPal) → `payment_submitted`.
+- `GET /api/order?id=&k=`: order summary for the received and pay pages (requires key).
 - `GET /api/orders`, `POST /api/orders/status`: admin, Bearer `ADMIN_TOKEN` (the existing
   leads token). Status change to paid, completed or cancelled with an optional note.
 
@@ -138,7 +130,7 @@ is written into the code.
 
 ## Emails (Resend, sender as the contact form)
 
-1. Customer, on order: summary; PayPal pay link and, when configured, bank details if unpaid.
+1. Customer, on order: summary; PayPal pay link if unpaid.
 2. Owner, on order and on transaction ID.
 3. Customer, on Payment received: "Payment confirmed, work has started", expected
    delivery date from the longest line's delivery time.
@@ -186,11 +178,8 @@ as with leads.
 - Resend must send to any address from `send.svedsolution.com` (already used for leads).
 - Set `ORDER_EMAILS` in Cloudflare (Production and Preview) to the inboxes that should get
   order notifications.
-- Paste the Skydo receiving details into the Cloudflare secrets `BANK_DETAILS_US` and
-  `BANK_DETAILS_UK` (Production and Preview), then redeploy. Claude does not enter bank
-  or routing numbers itself.
 
 ## Out of scope
 
-PayPal or Skydo APIs, card payments, recurring billing, discount codes, customer accounts,
+PayPal APIs, card payments, recurring billing, discount codes, customer accounts,
 multiple currencies, tax lines, stock limits.

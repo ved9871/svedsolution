@@ -90,7 +90,7 @@ def shop_index(cat, h):
 </section>''')
     body = (h["phero"]('<a href="/">Home</a> / Shop', "Shop",
                        "Order SEO services online.",
-                       "Fixed prices in US dollars. Choose a service, pay by PayPal or bank transfer, "
+                       "Fixed prices in US dollars. Choose a service, pay by PayPal, "
                        "and we email you at every step. Work starts as soon as we confirm your payment.")
             + "\n".join(sections)
             + h["cta"]("Not sure what to order?",
@@ -99,7 +99,7 @@ def shop_index(cat, h):
                        secondary=("Book a call", "/contact/")))
     return page("shop/", "SEO Services Shop: Links, PR, Content" + BRAND,
                 "Order link building, brand mentions, press releases, content, local SEO and audits online. "
-                "Clear prices in US dollars. Pay by PayPal or bank transfer.",
+                "Clear prices in US dollars. Pay by PayPal.",
                 body, [("Home", ""), ("Shop", "shop/")])
 
 
@@ -137,7 +137,7 @@ def product_page(cat, f, h):
       <label class="shop-field">Quantity<input type="number" name="qty" value="1" min="1" max="{f["max_qty"]}" inputmode="numeric" class="shop-qty"></label>
       <p class="shop-total" aria-live="polite"></p>
       <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center">Order now</button>
-      <p class="faint" style="font-size:.8rem;margin-top:10px">Pay by PayPal or bank transfer at checkout. Prices in US dollars.</p>
+      <p class="faint" style="font-size:.8rem;margin-top:10px">Pay by PayPal at checkout. Prices in US dollars.</p>
     </form>'''
     included = "".join(f"<li>{esc(x)}</li>" for x in f["included"])
     rows = "".join(f'<tr><td>{esc(o["label"])}</td><td>{money(o["price"])}</td></tr>' for o in f["options"])
@@ -166,7 +166,7 @@ def product_page(cat, f, h):
 {SCRIPT_SHOP}'''
     low = money(from_price(f))
     first_sentence = f["summary"].split(". ")[0].rstrip(".")
-    desc = clip_desc(f"{first_sentence}. From {low} {f['unit']}. Order online and pay by PayPal or bank transfer.")
+    desc = clip_desc(f"{first_sentence}. From {low} {f['unit']}. Order online and pay by PayPal.")
     return page(f'shop/{f["slug"]}/', title_for(f'{f["name"]} from {low}'), desc, body,
                 [("Home", ""), ("Shop", "shop/"), (f["name"], f'shop/{f["slug"]}/')],
                 [product_schema(f)], f["faqs"])
@@ -205,7 +205,7 @@ def checkout_page(cat, h):
           <input type="text" name="hp_field" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="btn btn-primary btn-lg" type="submit" id="place-order" style="width:100%;justify-content:center">Place order</button>
           <p class="form-error" id="checkout-error" role="alert"></p>
-          <p class="faint" style="font-size:.8rem">You pay on the next step, by PayPal or bank transfer. Prices in US dollars. No tax is added.</p>
+          <p class="faint" style="font-size:.8rem">You pay on the next step, by PayPal. Prices in US dollars. No tax is added.</p>
         </aside>
       </form>
       <section id="pay-step" hidden></section>
@@ -216,7 +216,7 @@ def checkout_page(cat, h):
 {SCRIPT_QR}
 {SCRIPT_SHOP}'''
     return page("checkout/", "Checkout" + BRAND,
-                "Check your order, add your details and pay by PayPal or bank transfer. Prices in US dollars.",
+                "Check your order, add your details and pay by PayPal. Prices in US dollars.",
                 body, [("Home", ""), ("Shop", "shop/"), ("Checkout", "checkout/")], noindex=True)
 
 
@@ -236,7 +236,7 @@ def received_page(h):
 
 def pay_page(h):
     body = f'''{h["phero"]('<a href="/">Home</a> / <a href="/shop/">Shop</a> / Pay', "Payment",
-                          "Pay for your order", "Pay by PayPal or bank transfer, then enter your transaction ID or transfer reference.")}
+                          "Pay for your order", "Pay by PayPal, then enter your PayPal transaction ID.")}
 <section class="sec">
   <div class="wrap">
     <div id="shop-pay-app" class="shop-checkout"><p id="pay-loading">Loading your order&hellip;</p><section id="pay-step" hidden></section></div>
@@ -245,7 +245,7 @@ def pay_page(h):
 {SCRIPT_QR}
 {SCRIPT_SHOP}'''
     return page("order/pay/", "Pay for your order" + BRAND,
-                "Pay for your SVED Solution order by PayPal or bank transfer and enter your payment reference.",
+                "Pay for your SVED Solution order by PayPal and enter your PayPal transaction ID.",
                 body, [("Home", ""), ("Shop", "shop/"), ("Pay", "order/pay/")], noindex=True)
 
 

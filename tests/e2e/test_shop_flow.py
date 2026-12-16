@@ -18,14 +18,13 @@ PORT = 8794
 BASE = f"http://127.0.0.1:{PORT}"
 KEY = "k" * 32
 ORDER = {"ok": True, "id": "SVD-1001", "key": KEY, "total": 537,
-         "payLink": "https://paypal.me/SNVSolution/537USD",
-         "bank": {"region": "US", "lines": ["Account holder: TEST HOLDER", "Method: ACH"]}}
-SUMMARY = {"ok": True, "bank": None, "order": {
+         "payLink": "https://paypal.me/SNVSolution/537USD"}
+SUMMARY = {"ok": True, "order": {
     "id": "SVD-1001", "status": "payment_submitted", "statusLabel": "Payment ID submitted",
     "created": "2026-12-14T10:00:00Z", "name": "Asha", "country": "US", "total": 537,
     "lines": [{"name": "Guest posts", "option": "DR50+", "qty": 2, "unit": 229, "subtotal": 458},
               {"name": "Blog posts", "option": "Standard", "qty": 1, "unit": 79, "subtotal": 79}],
-    "payLink": ORDER["payLink"], "payMethod": "bank", "txnSubmitted": True, "expected": ""}}
+    "payLink": ORDER["payLink"], "payMethod": "paypal", "txnSubmitted": True, "expected": ""}}
 
 
 def check(cond, msg):
@@ -103,15 +102,17 @@ def flow(browser, width, height, label):
     check(page.get_attribute("#pay-step a.pay-paypal", "href") == ORDER["payLink"], f"[{label}] PayPal button has the amount")
     check(page.locator("#pay-qr img").count() == 1, f"[{label}] QR code is drawn")
     check("SVD-1001" in page.inner_text("#pay-step"), f"[{label}] order number shown")
-    page.click("[data-tab=bank]")
-    check("TEST HOLDER" in page.inner_text("#pay-bank"), f"[{label}] bank details shown on the bank tab")
+    check(page.locator("#pay-step [data-tab], #pay-step #pay-bank, #pay-step .pay-tabs").count() == 0,
+          f"[{label}] payment step has no tabs and no bank panel")
+    check("bank" not in page.inner_text("#pay-step").lower(), f"[{label}] payment step never says bank")
+    check("PayPal transaction ID" in page.inner_text("#pay-step"), f"[{label}] asks for the PayPal transaction ID")
     check(page.evaluate("localStorage.getItem('sved_basket_v1')") == "[]", f"[{label}] basket emptied after ordering")
 
     page.fill("#pay-form input[name=txn]", "abc123xyz")
     page.click("#pay-form button[type=submit]")
     page.wait_for_url(re.compile(r".*/order/received/\?id=SVD-1001&k=k+$"))
-    check(sent["pay"] == {"id": "SVD-1001", "k": KEY, "method": "bank", "txnId": "abc123xyz"},
-          f"[{label}] payment reference sent with the method")
+    check(sent["pay"] == {"id": "SVD-1001", "k": KEY, "txnId": "abc123xyz"},
+          f"[{label}] only the PayPal transaction ID is sent")
     page.wait_for_selector("#order-received h2")
     text = page.inner_text("#order-received")
     check("in process" in text and "SVD-1001" in text and "$537" in text, f"[{label}] received page shows the order")

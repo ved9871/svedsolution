@@ -98,27 +98,10 @@ export function payLink(total) {
   return `https://paypal.me/${CATALOG.paypal_handle}/${total}USD`;
 }
 
-/** PayPal transaction IDs and bank references: letters, numbers and hyphens. */
+/** PayPal transaction IDs: letters, numbers and hyphens. */
 export function cleanTxnId(v) {
   const t = String(v == null ? '' : v).replace(/\s+/g, '').toUpperCase();
   return /^[A-Z0-9-]{6,40}$/.test(t) ? t : '';
-}
-
-/**
- * Receiving bank details come only from Cloudflare secrets, never the repo.
- * UK customers get the UK account when one is set; everyone else the US one.
- */
-export function bankDetailsFor(country, env) {
-  const read = name => {
-    const text = String((env && env[name]) || '').trim();
-    return text ? text.split(/\r?\n/).map(s => s.trim()).filter(Boolean) : null;
-  };
-  const us = read('BANK_DETAILS_US');
-  const uk = read('BANK_DETAILS_UK');
-  if (country === 'UK' && uk) return { region: 'UK', lines: uk };
-  if (us) return { region: 'US', lines: us };
-  if (uk) return { region: 'UK', lines: uk };
-  return null;
 }
 
 export function addWorkingDays(date, days) {

@@ -116,6 +116,13 @@ class ShopPagesTest(unittest.TestCase):
         for needle in ('id="admin-login"', 'id="admin-token"', 'id="admin-orders" hidden', '/assets/shop-admin.js'):
             self.assertIn(needle, admin)
 
+    def test_no_page_mentions_bank_transfer(self):
+        for slug, p in self.by.items():
+            text = (p["body"] + p.get("title", "") + p.get("desc", "")).lower()
+            for word in ("bank", "routing number", "account number", "transfer reference"):
+                self.assertNotIn(word, text, f"{slug} mentions {word!r}")
+        self.assertIn("by paypal.", self.by["checkout/"]["body"].lower())
+
     def test_catalogue_text_is_escaped(self):
         cat = copy.deepcopy(self.cat)
         cat["families"][0]["name"] = "<b>Bold</b>"

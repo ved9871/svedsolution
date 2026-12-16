@@ -53,7 +53,7 @@
             + (l.target ? '<br><span class="faint">' + esc(l.target) + '</span>' : '')
             + (l.instructions ? '<br><span class="faint">' + esc(l.instructions) + '</span>' : '') + '</div>';
         }).join('');
-        var pay = o.txnId ? esc(o.payMethod === 'bank' ? 'Bank' : 'PayPal') + ': <strong>' + esc(o.txnId) + '</strong>'
+        var pay = o.txnId ? 'PayPal' + ': <strong>' + esc(o.txnId) + '</strong>'
           + (dups[o.txnId] ? '<br><span class="admin-dup">Used on ' + dups[o.txnId] + ' orders</span>' : '') : '<span class="faint">None yet</span>';
         var buttons = (ACTIONS[o.status] || []).map(function (a) {
           return '<button type="button" class="btn btn-sm ' + (a[0] === 'cancelled' ? 'btn-ghost' : 'btn-primary') + '" data-status="' + a[0] + '">' + a[1] + '</button>';

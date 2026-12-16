@@ -23,7 +23,7 @@ ORDERS = {"ok": True, "duplicates": {"DUP123456": 2}, "orders": [
     {"id": "SVD-1002", "status": "payment_submitted", "created": "2026-12-14T11:00:00Z", "customer": CUSTOMER,
      "lines": [LINE], "total": 99, "payMethod": "paypal", "txnId": "DUP123456", "expected": "", "history": []},
     {"id": "SVD-1001", "status": "paid", "created": "2026-12-14T10:00:00Z", "customer": CUSTOMER,
-     "lines": [LINE], "total": 99, "payMethod": "bank", "txnId": "DUP123456", "expected": "2027-01-05", "history": []}]}
+     "lines": [LINE], "total": 99, "payMethod": "paypal", "txnId": "DUP123456", "expected": "2027-01-05", "history": []}]}
 
 
 def main():

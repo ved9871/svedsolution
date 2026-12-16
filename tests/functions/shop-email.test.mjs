@@ -18,22 +18,18 @@ const order = {
 };
 const ENV = { RESEND_KEY: 're_test', SHEET_WEBHOOK_URL: 'https://sheet.test/hook', ORDER_EMAILS: 'orders@shop.test' };
 
-test('order email has the summary, both payment methods and escaped text', () => {
-  const m = customerOrderEmail(order, { bank: { region: 'US', lines: ['Method: ACH'] }, origin: 'https://svedsolution.com' });
+test('order email has the summary, the PayPal link only and escaped text', () => {
+  const m = customerOrderEmail(order, { origin: 'https://svedsolution.com' });
   assert.deepEqual(m.to, ['asha@example.com']);
   assert.equal(m.subject, 'Order SVD-1001 received: $537');
   assert.match(m.html, /paypal\.me\/SNVSolution\/537USD/);
-  assert.match(m.html, /Method: ACH/);
+  assert.ok(!/bank|routing|account number/i.test(m.html + m.text), 'no bank wording');
+  assert.match(m.text, /paypal\.me\/SNVSolution\/537USD/);
   assert.match(m.html, /\/order\/pay\/\?id=SVD-1001&amp;k=k{32}/);
   assert.match(m.html, /2 × Guest posts \(DR50\+\)/);
   assert.ok(!m.html.includes('<b>'));
   assert.ok(m.html.includes('Asha &lt;b&gt;'));
   assert.match(m.text, /Total: \$537/);
-});
-
-test('order email without bank details offers PayPal only', () => {
-  const m = customerOrderEmail(order, { bank: null, origin: 'https://svedsolution.com' });
-  assert.ok(!m.html.includes('bank transfer'));
 });
 
 test('payment confirmed email gives the expected date and no payment instructions', () => {
@@ -68,7 +64,7 @@ test('sendEmail is skipped without RESEND_KEY and posts to Resend with it', asyn
 test('notifyNewOrder emails customer and owner and posts a Sheet row', async () => {
   const cap = captureFetch();
   try {
-    await notifyNewOrder(ENV, order, null, 'https://svedsolution.com');
+    await notifyNewOrder(ENV, order, 'https://svedsolution.com');
     const resend = cap.calls.filter(c => c.url === 'https://api.resend.com/emails');
     assert.equal(resend.length, 2);
     assert.ok(resend.some(c => c.body.to.includes('asha@example.com')));
@@ -119,7 +115,7 @@ test('notify functions resolve on a malformed order and never throw', async () =
   const cap = captureFetch();
   try {
     const bad = { id: 'SVD-1' };
-    await notifyNewOrder(ENV, bad, null, 'https://svedsolution.com');
+    await notifyNewOrder(ENV, bad, 'https://svedsolution.com');
     await notifyPaymentSubmitted(ENV, bad);
     assert.equal(await notifyStatus(ENV, bad, 'paid', ''), false);
   } finally { cap.restore(); }
