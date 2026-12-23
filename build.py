@@ -25,7 +25,7 @@ OFFICES = [
      "502#, 5th Floor, API World Tower,<br>22 Sheikh Zayed Road, Dubai 27091",
      PHONE_DISPLAY, PHONE_RAW),
     ("India", "Delivery centre",
-     "Unit #909, Godrej Genesis Building,<br>Block EP&amp;GP, Sector V, Bidhannagar,<br>Kolkata, West Bengal 700091",
+     "3rd Floor, Flat No. 15, 4/15B,<br>Jahura Bazar Lane, Kasba,<br>Kolkata, West Bengal 700042<br>GSTIN: 19FBEPS5516R1ZP",
      PHONE_DISPLAY, PHONE_RAW),
     ("United States", "Representative office",
      "Oswego,<br>New York 13126",
@@ -35,8 +35,9 @@ OFFICES = [
 SISTER = ("Web3Tech Network", "https://www.web3technetwork.com",
           "Blockchain, crypto and Web3 marketing &amp; SEO")
 
-# Operating since 2018. Tax registration details are for invoicing only and are
-# deliberately kept off the public site.
+# Operating since 2018. The GSTIN and the registered Kolkata address are shown
+# in the footer office block and in the Organization schema (owner's decision,
+# December 2026 — supersedes the earlier keep-tax-details-off-site rule).
 TRADE_NAME = "SVED Solution"
 FOUNDED = "2018"
 
@@ -404,10 +405,11 @@ ORG_SCHEMA = """{
   "knowsAbout":["Generative Engine Optimization","Answer Engine Optimization","LLM SEO","Technical SEO","Semantic SEO","Entity SEO","AI Overviews","Performance Marketing","Marketing Automation","Ecommerce Development"],
   "address":[
     {"@type":"PostalAddress","streetAddress":"502, 5th Floor, API World Tower, 22 Sheikh Zayed Road","addressLocality":"Dubai","postalCode":"27091","addressCountry":"AE"},
-    {"@type":"PostalAddress","streetAddress":"Unit 909, Godrej Genesis Building, Block EP&GP, Sector V, Bidhannagar","addressLocality":"Kolkata","addressRegion":"West Bengal","postalCode":"700091","addressCountry":"IN"},
+    {"@type":"PostalAddress","streetAddress":"3rd Floor, Flat No. 15, 4/15B, Jahura Bazar Lane, Kasba","addressLocality":"Kolkata","addressRegion":"West Bengal","postalCode":"700042","addressCountry":"IN"},
     {"@type":"PostalAddress","addressLocality":"Oswego","addressRegion":"NY","postalCode":"13126","addressCountry":"US"}
   ],
   "telephone":"+917846045690",
+  "taxID":"19FBEPS5516R1ZP",
   "foundingDate":"2018",
   "priceRange":"$$",
   "founder":{"@type":"Person","name":"Ved Prakash","jobTitle":"Founder & Head of Strategy","sameAs":["https://www.linkedin.com/in/ved-prakash-s1990/"]},
