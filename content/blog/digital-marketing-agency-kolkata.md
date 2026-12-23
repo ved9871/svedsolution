@@ -40,7 +40,7 @@ It helps businesses grow online through channels like SEO, content, social, ads 
 We focus on SEO, AI search (GEO/AEO), content and digital PR. These channels build lasting visibility that you own. We also run paid ads on Google, Meta and other platforms through our [performance marketing service](/services/performance-marketing/).
 
 **Are you based in Kolkata?**
-Yes. Our delivery centre is in Sector V, Salt Lake, and we serve clients across India and internationally.
+Yes. Our delivery centre is in Kasba, Kolkata, and we serve clients across India and internationally.
 
 **How much does it cost?**
 It depends on how much work is needed. We price on results. Monthly work is planned after a first review of your site, never quoted blind.
