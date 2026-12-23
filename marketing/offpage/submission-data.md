@@ -13,8 +13,9 @@ Use the **same values everywhere** — identical NAP and descriptions are what b
 
 ## Primary NAP (use this one consistently for local citations)
 > SVED Solution
-> Unit 909, Godrej Genesis Building, Block EP & GP, Sector V, Bidhannagar, Kolkata, West Bengal 700091, India
+> 3rd Floor, Flat No. 15, 4/15B, Jahura Bazar Lane, Kasba, Kolkata, West Bengal 700042, India
 > +91 78460 45690 · hello@svedsolution.com
+> GSTIN (where a form asks for it): 19FBEPS5516R1ZP
 
 *(Secondary offices — only where a platform asks for additional locations: Dubai — 502, 5th Floor, API World Tower, 22 Sheikh Zayed Road, Dubai 27091, UAE · USA — Oswego, New York 13126.)*
 
