@@ -132,7 +132,9 @@ four deliverables (article + social pack + design brief + video script), packs s
 ## Content rules (non-negotiable)
 
 - **Never name clients.**
-- **No GST / tax details.**
+- **GSTIN 19FBEPS5516R1ZP and the registered Kolkata address are published** in the
+  footer office block and Organization schema (owner's decision, Dec 2026). No other
+  tax or banking details on the site.
 - **No promised rankings or guaranteed AI citations.**
 - **Every claim carries a real number.**
 
