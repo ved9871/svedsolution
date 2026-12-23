@@ -2,9 +2,9 @@
 title: "Local SEO Company in Kolkata: Win the Map Pack & AI"
 slug: "local-seo-company-kolkata"
 image: "blog-local-seo-company-kolkata.png"
-description: "A local SEO company in Kolkata that wins the Google map pack and gets you named by ChatGPT and AI Overviews for 'near me' searches. Based in Sector V."
+description: "A local SEO company in Kolkata that wins the Google map pack and gets you named by ChatGPT and AI Overviews for 'near me' searches. Based in Kasba."
 keywords: "local SEO company Kolkata, local SEO Kolkata, Google Business Profile Kolkata, map pack ranking, near me SEO"
-answer: "A local SEO company in Kolkata helps a business win the Google map pack and 'near me' searches, and get recommended by AI when locals ask for the best option nearby. The work covers your Google Business Profile, matching name, address and phone (NAP) listings, steady reviews, area pages across Kolkata, and LocalBusiness schema. SVED Solution does this from its Sector V, Salt Lake centre."
+answer: "A local SEO company in Kolkata helps a business win the Google map pack and 'near me' searches, and get recommended by AI when locals ask for the best option nearby. The work covers your Google Business Profile, matching name, address and phone (NAP) listings, steady reviews, area pages across Kolkata, and LocalBusiness schema. SVED Solution does this from its Kasba, Kolkata centre."
 category: "Local SEO"
 date: "2026-09-10"
 updated: "2026-11-17"
@@ -12,7 +12,7 @@ author: "Ved Prakash"
 readtime: "8 min"
 ---
 
-In Kolkata, "near me" and area searches (Salt Lake, New Town, Park Street, Ballygunge) decide who gets the call, the booking and the walk-in. More and more, the AI answer decides it too. A **local SEO company in Kolkata** has to win the Google map pack (the map box of local businesses in Google results) *and* be the business AI names nearby. Here is how SVED Solution, based in Sector V, does it.
+In Kolkata, "near me" and area searches (Salt Lake, New Town, Park Street, Ballygunge) decide who gets the call, the booking and the walk-in. More and more, the AI answer decides it too. A **local SEO company in Kolkata** has to win the Google map pack (the map box of local businesses in Google results) *and* be the business AI names nearby. Here is how SVED Solution, based in Kasba, does it.
 
 ## Why local SEO in Kolkata is its own job
 

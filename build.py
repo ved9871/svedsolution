@@ -25,7 +25,8 @@ OFFICES = [
      "502#, 5th Floor, API World Tower,<br>22 Sheikh Zayed Road, Dubai 27091",
      PHONE_DISPLAY, PHONE_RAW),
     ("India", "Delivery centre",
-     "3rd Floor, Flat No. 15, 4/15B,<br>Jahura Bazar Lane, Kasba,<br>Kolkata, West Bengal 700042<br>GSTIN: 19FBEPS5516R1ZP",
+     "3rd Floor, Flat No. 15, 4/15B,<br>Jahura Bazar Lane, Kasba,<br>Kolkata, West Bengal 700042<br>GSTIN: 19FBEPS5516R1ZP<br>"
+     '<a href="https://maps.google.com/?cid=13421290312605321419" target="_blank" rel="noopener">View on Google Maps</a>',
      PHONE_DISPLAY, PHONE_RAW),
     ("United States", "Representative office",
      "Oswego,<br>New York 13126",
@@ -410,6 +411,8 @@ ORG_SCHEMA = """{
   ],
   "telephone":"+917846045690",
   "taxID":"19FBEPS5516R1ZP",
+  "hasMap":"https://maps.google.com/?cid=13421290312605321419",
+  "geo":{"@type":"GeoCoordinates","latitude":22.5159752,"longitude":88.3828959},
   "foundingDate":"2018",
   "priceRange":"$$",
   "founder":{"@type":"Person","name":"Ved Prakash","jobTitle":"Founder & Head of Strategy","sameAs":["https://www.linkedin.com/in/ved-prakash-s1990/"]},
