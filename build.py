@@ -125,6 +125,8 @@ NAV = """
   <div class="has-drop">
     <a href="services.html" data-nav="services">Services &#9662;</a>
     <div class="drop">
+      <div class="drop-head">One plan</div>
+      <a href="/blended-search/">Blended Search &mdash; the whole results page</a>
       <div class="drop-head">AI Search &mdash; primary</div>
       <a href="generative-engine-optimization.html">Generative Engine Optimization</a>
       <a href="/services/answer-engine-optimization/">Answer Engine Optimization</a>
@@ -1195,6 +1197,100 @@ GROWTH_SERVICES = "".join([
          "A 90-day roadmap your team or ours delivers against", "One monthly report across every channel"], "Leadership"),
 ])
 
+PAGES["blended-search"] = dict(
+    title="Blended Search | One Plan for SEO, AI Answers, Maps &amp; Paid Ads | SVED Solution",
+    desc="Blended search runs SEO, AI answers, the map pack and paid ads as one plan with one budget and one report, judged by what a sale costs across every channel.",
+    slug="blended-search/",
+    body=f"""
+{phero('<a href="index.html">Home</a> / <a href="services.html">Services</a> / Blended Search',
+       'Packaged offer',
+       'Blended search: one plan for the whole results page',
+       'Ads, an AI answer, the map pack and the organic links are now one page, and your buyer does not care which of them wins. Blended search runs SEO, AI visibility, local and paid ads as one budget, one roadmap and one monthly report.')}
+
+<section class="sec">
+  <div class="wrap">
+    <div class="grid g2" style="gap:56px;align-items:start">
+      <div class="prose">
+        <div class="answer-block" style="margin-top:0">
+          <div class="q">What is blended search?</div>
+          <p>Blended search means running SEO, AI visibility, local search and paid ads as one plan instead of four separate services. One budget, moved monthly toward whatever is producing sales at the best cost. One report, judged by one number: what a sale or lead costs you across every channel. It replaces the old model of hiring a different supplier for each channel and letting each one mark its own homework.</p>
+        </div>
+
+        <h2>Why one channel is no longer a plan</h2>
+        <p>Open any commercial search today and count what sits above the first ordinary result: ads, often an AI answer, and a map pack. By early 2026, 68.01% of Google searches ended without a click to any website (SparkToro). When Google shows an AI answer, clicks to the first ordinary result fall by around 58% (Ahrefs, December 2025).</p>
+        <p>None of that means search stopped working. It means the clicks moved to other parts of the same page. A business that only does SEO is competing for one section of a page that now has four. Blended search competes for the whole page.</p>
+
+        <h2>What one plan covers</h2>
+        <ul>
+          <li><strong>Paid search and shopping.</strong> The fastest surface: leads in the first week or two, and the spend data every other forecast is built from.</li>
+          <li><strong>SEO.</strong> The compounding surface. Slower to start, but the cost per sale falls every month the rankings hold.</li>
+          <li><strong>AI visibility (GEO).</strong> Being the brand ChatGPT, Perplexity, Gemini and Google's AI answers name. AI tools usually start to recognise a brand after 30 to 45 days of this work; first mentions tend to appear around day 60.</li>
+          <li><strong>Local and maps.</strong> Google Business Profile, reviews and the map pack, for every business customers visit or call.</li>
+          <li><strong>Tracking.</strong> Set up first, so every sale is counted once, in the right channel, against your own records &mdash; not each ad platform's inflated count.</li>
+        </ul>
+
+        <h2>The forecast comes before the spend</h2>
+        <p>The reason paid ads lead the plan is not impatience. It is that paid data turns marketing from a cost you hope pays off into a forecast you can check. Before you commit to a budget, we build a range from four inputs: how many people search for what you sell, benchmark click and conversion rates for your industry, your average sale value, and your close rate. The output reads like &ldquo;spend this, expect between X and Y back&rdquo; &mdash; a range, not a promise, and we put it in writing either way.</p>
+        <p>Then, every month, the forecast is checked against what actually happened, and the budget moves. A channel that beats its range gets more. A channel that misses twice gets cut, even if it is one we like doing.</p>
+
+        <h2>What this has looked like</h2>
+        <p>One UK specialist retailer, 1 January to 10 November 2026, all paid channels run as one budget: &pound;107,222 of ad spend produced &pound;1,310,129 in tracked sales, a 12.2x blended return. On Meta, spend <em>fell</em> from &pound;33,930 to &pound;25,945 while purchases rose from 671 to 1,080 &mdash; that is what moving money between surfaces does. The client's name is withheld; the full figures are in the <a href="case-studies.html">case studies</a>.</p>
+        <p>These are one account's results, not a promise. Yours depend on your margins, your market and where you start &mdash; which is exactly what the forecast exists to work out.</p>
+
+        <h2>One report, one number</h2>
+        <p>The monthly report shows every surface on one page: what was spent, what came back, what each sale cost, and what changes next month. Checked against your sales records, in plain English, with no channel allowed to claim a sale another channel made.</p>
+      </div>
+
+      <aside style="position:sticky;top:96px">
+        <div class="panel" style="margin-bottom:20px">
+          <div class="panel-bar"><i class="tdot"></i><i class="tdot"></i><i class="tdot"></i>
+            <span style="margin-left:8px">one client &middot; all channels &middot; 2026</span></div>
+          <div class="panel-body">
+            <div class="crow"><span class="lbl">Ad spend, 10 months</span><span class="val">&pound;107,222</span></div>
+            <div class="crow"><span class="lbl">Sales tracked</span><span class="val">&pound;1,310,129</span></div>
+            <div class="crow"><span class="lbl">Blended return</span><span class="val">12.2x</span></div>
+            <div class="crow"><span class="lbl">Paid channels</span><span class="val">4</span></div>
+          </div>
+        </div>
+        <p class="faint" style="font-size:.78rem;margin:-8px 0 20px">Anonymised UK retailer. One account's results, not a promise.</p>
+        <div class="card">
+          <h4 style="margin-bottom:14px">Start here</h4>
+          <a class="btn btn-primary btn-sm" style="width:100%;justify-content:center;margin-bottom:10px" href="ai-visibility-audit.html">Run a free AI audit</a>
+          <a class="btn btn-ghost btn-sm" style="width:100%;justify-content:center" href="CALENDLY_URL" target="_blank" rel="noopener">Book a 15-min call</a>
+          <p class="faint" style="font-size:.78rem;margin-top:12px;text-align:center">No card. Consulting from $30/hour.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec band-dark">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="eyebrow">Where you show up</div>
+      <h2>The surfaces one plan covers</h2>
+    </div>
+    <!--PLATFORMS-->
+  </div>
+</section>
+
+{faq([
+  ("Is blended search just buying several services at once?",
+   "No. Four services from four suppliers means four budgets that never move and four reports that each flatter their own channel. Blended search is one budget with permission to move: when the numbers say a channel has stopped earning its share, the money goes somewhere that is earning it. The moving is the service."),
+  ("Why include paid ads if we want to invest in SEO?",
+   "Three reasons. Paid delivers leads in the first week or two, which pays for the patience SEO needs. Paid search data shows which searches actually produce sales, so the SEO work targets proven terms instead of guesses. And on searches you already rank for, holding the ad slot as well means you occupy more of the page."),
+  ("How do you forecast results without promising them?",
+   "A forecast is a range built from checkable inputs: search volumes, benchmark click and conversion rates for your industry, your sale value and your close rate. We show the arithmetic, not just the answer. Then every month the range is compared with what actually happened and corrected. A promise is a number someone made up; a forecast is a number you can argue with."),
+  ("What does blended search cost?",
+   "Two parts: your ad budget, which goes to the platforms and is sized in the forecast, and our fee, agreed after the first review. There is no fixed minimum ad budget; on one retail account a new channel was proven on under &pound;1,000 of spend before the budget was raised. The smallest first step is a consulting session at $30 per hour."),
+  ("Can we keep our current agency for one of the channels?",
+   "Yes. The plan and the report cover every surface either way; who does the work on each one is your decision. If your current agency is beating the forecast on its channel, the report will show that and the sensible move is to keep them. If you want one person responsible for the whole plan rather than the channels, that is our <a href='/services/fractional-cmo/'>fractional CMO service</a>."),
+])}
+
+{cta("See the whole results page before you pay for any of it.",
+     "The free check shows where you stand on Google and in AI answers today. The forecast conversation starts from there.")}
+""")
+
 PAGES["services"] = dict(
     title="Services | AI Search, SEO, Paid Ads, Data &amp; Websites | SVED Solution",
     desc="Twenty-two services in three groups: AI search, SEO, and paid ads, marketing data, website builds and a fractional CMO. Take one, or run them as a single plan.",
@@ -1204,6 +1300,12 @@ PAGES["services"] = dict(
        'Services',
        'Everything it takes to be found and chosen.',
        'Twenty-two services in three groups: AI search, SEO, and the paid ads, data, websites and marketing leadership that turn attention into sales. Take one, or let us run them together as a single plan.')}
+
+<section class="sec-sm band-alt">
+  <div class="wrap center">
+    <p style="max-width:720px;margin:0 auto">Rather not pick channels at all? <a href="/blended-search/">Blended search</a> runs SEO, AI answers, maps and paid ads as one budget, one roadmap and one monthly report.</p>
+  </div>
+</section>
 
 <section class="sec">
   <div class="wrap">
@@ -3105,6 +3207,7 @@ def sitemap_page(posts, catalog):
           ("Home", "/"),
           ("Free AI Visibility Audit", "/ai-visibility-audit/"),
           ("Why LLM SEO Now", "/why-llm-seo-now/"),
+          ("Blended Search", "/blended-search/"),
           ("All Services", "/services/"),
           ("All Industries", "/industries/"),
           ("Use Cases", "/use-cases/"),
@@ -3463,7 +3566,7 @@ def build():
         loc = "https://svedsolution.com/" + (p["slug"] or "")
         if slug == "index":
             add(loc, "1.0", "weekly")
-        elif slug in ("ai-visibility-audit", "services", "industries", "contact"):
+        elif slug in ("ai-visibility-audit", "services", "industries", "contact", "blended-search"):
             add(loc, "0.9", "weekly")
         elif slug in ("insights",):
             add(loc, "0.8", "daily")
