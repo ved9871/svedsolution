@@ -1212,7 +1212,7 @@ PAGES["blended-search"] = dict(
         </div>
 
         <h2>Why one channel is no longer a plan</h2>
-        <p>Open any commercial search today and count what sits above the first ordinary result: ads, often an AI answer, and a map pack. By early 2026, 68.01% of Google searches ended without a click to any website (SparkToro). When Google shows an AI answer, clicks to the first ordinary result fall by around 58% (Ahrefs, December 2025).</p>
+        <p>Open any commercial search today and count what sits above the first ordinary result: ads, often an AI answer, and a map pack. By early 2026, 68.01% of US Google searches ended without a click to any website (SparkToro). When Google shows an AI answer, clicks to the first ordinary result fall by around 58% (Ahrefs, December 2025).</p>
         <p>None of that means search stopped working. It means the clicks moved to other parts of the same page. A business that only does SEO is competing for one section of a page that now has four. Blended search competes for the whole page.</p>
 
         <h2>What one plan covers</h2>
@@ -2766,7 +2766,7 @@ SERVICES = [
         "The confidentiality agreement covers your client list, your pricing and your methods, and it is signed before you show us anything. We also will not take on your client directly &mdash; not during the partnership and not after it.")],
       body="""
 <h2>Why agencies come to us now</h2>
-<p>Client asks are widening faster than agency teams are. By early 2026, 68.01% of Google searches ended without a click to any website (SparkToro), AI answers sit above the results on a growing share of commercial searches, and clients have started asking their agency directly: <em>why isn't ChatGPT recommending us?</em> At the same time, retainers are under pressure from AI-assisted delivery &mdash; clients expect more work for the same money, not less.</p>
+<p>Client asks are widening faster than agency teams are. By early 2026, 68.01% of US Google searches ended without a click to any website (SparkToro), AI answers sit above the results on a growing share of commercial searches, and clients have started asking their agency directly: <em>why isn't ChatGPT recommending us?</em> At the same time, retainers are under pressure from AI-assisted delivery &mdash; clients expect more work for the same money, not less.</p>
 <p>Answering that with hires is slow and expensive: a senior SEO, a GEO specialist and a media buyer are three different salaries. Answering it with a white-label partner means you can say yes to the brief this week, at a cost you knew before you pitched. One partner agency resells our delivery across three of its clients; its feedback is on our <a href="reviews.html">reviews page</a>.</p>
 <h2>What you can resell</h2>
 <ul>
@@ -2909,7 +2909,7 @@ SERVICES = [
         "No. The roadmap names what needs doing; who does it is your decision. Many clients use our team because it is already behind the plan, but the plan is written so any competent supplier, or your own staff, can carry it out.")],
       body="""
 <h2>Why businesses are hiring part-time marketing leaders now</h2>
-<p>By early 2026, 68.01% of Google searches ended without a click to any website (SparkToro). When Google shows an AI answer above the results, clicks to the first ordinary result fall by around 58% (Ahrefs, December 2025). Buyers now split their research between Google, AI assistants, maps, marketplaces and social video &mdash; and each of those is its own discipline.</p>
+<p>By early 2026, 68.01% of US Google searches ended without a click to any website (SparkToro). When Google shows an AI answer above the results, clicks to the first ordinary result fall by around 58% (Ahrefs, December 2025). Buyers now split their research between Google, AI assistants, maps, marketplaces and social video &mdash; and each of those is its own discipline.</p>
 <p>That is a leadership problem before it is a delivery problem. Most businesses respond by hiring one marketer and asking them to cover everything, or by hiring three agencies that each argue for their own channel. A fractional CMO is the third option: one senior person responsible for the whole result, backed by specialists who are only paid for when the plan needs them.</p>
 <h2>What a month looks like</h2>
 <ol>

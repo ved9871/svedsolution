@@ -4,10 +4,10 @@ slug: "should-you-block-gptbot"
 image: "blog-should-you-block-gptbot.png"
 description: "Should you block GPTBot? Blocking AI crawlers keeps your content out of AI training, but it also means AI never mentions you. When that trade is worth it."
 keywords: "block GPTBot, GPTBot robots.txt, AI crawlers, OAI-SearchBot, should you block AI crawlers"
-answer: "Block GPTBot only if you earn money from people reading content on your pages: publishers, ad-supported media, paid archives. If you earn by being found and recommended, blocking AI crawlers means you are never mentioned, and that only hurts you. Most businesses are in the second group. Training crawlers and answer crawlers are separate decisions: GPTBot handles training, while OAI-SearchBot and ChatGPT-User fetch pages for live AI answers."
+answer: "Block GPTBot only if you earn money from people reading content on your pages: publishers, ad-supported media, paid archives. If you earn by being found and recommended, blocking AI crawlers means you are never mentioned, and that only hurts you. Most businesses are in the second group. Training crawlers and answer crawlers are separate decisions: GPTBot handles training, while OAI-SearchBot controls whether you can appear in ChatGPT search."
 category: "Technical"
 date: "2026-07-15"
-updated: "2026-11-17"
+updated: "2026-12-24"
 author: "Ved Prakash"
 readtime: "7 min"
 ---
@@ -22,13 +22,15 @@ The most common mistake is treating "AI crawlers" as one decision. An AI crawler
 |---|---|---|---|
 | **GPTBot** | OpenAI | Collects data for training AI models | Your content is not used in training |
 | **OAI-SearchBot** | OpenAI | Builds the index for ChatGPT search | **You cannot appear as a source in ChatGPT search** |
-| **ChatGPT-User** | OpenAI | Fetches a page live when a user's question needs it | Your pages cannot be fetched on demand |
+| **ChatGPT-User** | OpenAI | Opens a page when a person's question to ChatGPT needs it | Not something to rely on: a person starts the visit, so robots.txt rules may not apply |
 | **Google-Extended** | Google | Controls Gemini training and grounding (the live sources behind Gemini's answers) | Left out of Gemini grounding |
 | **PerplexityBot** | Perplexity | Builds the index for Perplexity answers | **You cannot appear as a source in Perplexity** |
 | **ClaudeBot** | Anthropic | Training, and finding pages for answers | Left out of Claude |
 | **CCBot** | Common Crawl | Open dataset used by many AI models | Left out of a very wide range of later models |
 
 Blocking `GPTBot` and blocking `OAI-SearchBot` are completely different business decisions. Many sites block both by accident when they only meant to block the first.
+
+`ChatGPT-User` is different from both. It does not crawl the web on its own. It visits a page because someone using ChatGPT asked a question, so [OpenAI says robots.txt rules may not apply to it](https://developers.openai.com/api/docs/bots). It also has no say in whether you appear in ChatGPT search. `OAI-SearchBot` controls that.
 
 Also worth knowing: `Google-Extended` does **not** affect your normal Google Search ranking. Blocking it removes you from Gemini grounding only. Blocking `Googlebot` is what would destroy your search traffic, and nobody should be doing that.
 
@@ -57,7 +59,7 @@ For most businesses, the sums come out the other way:
 
 You do not have to make one choice for the whole site. These options are reasonable and common:
 
-- **Allow answer crawlers, block training crawlers.** Allow `OAI-SearchBot`, `ChatGPT-User` and `PerplexityBot` so you can be mentioned. Disallow `GPTBot` and `CCBot` so your content does not go into AI training data.
+- **Allow answer crawlers, block training crawlers.** Allow `OAI-SearchBot` and `PerplexityBot` so you can be mentioned. Disallow `GPTBot` and `CCBot` so your content does not go into AI training data. Do not count on a robots.txt rule for `ChatGPT-User`, because it may not be followed.
 - **Block by section.** Open your marketing, product and blog content. Disallow gated research, member areas and premium archives.
 
 ```
