@@ -147,8 +147,9 @@ NAV = """
       <a href="/services/performance-marketing/">Performance Marketing</a>
       <a href="/services/marketing-automation/">Marketing Automation &amp; Data</a>
       <a href="/services/ecommerce-development/">Ecommerce &amp; App Development</a>
+      <a href="/services/fractional-cmo/">Fractional CMO</a>
       <a href="use-cases.html">Use Cases</a>
-      <a href="services.html">All 21 services &rarr;</a>
+      <a href="services.html">All 22 services &rarr;</a>
     </div>
   </div>
   <div class="has-drop">
@@ -624,7 +625,7 @@ PAGES["index"] = dict(
       <a class="card card-link" href="services.html#llm-seo"><div class="card-icon">&#10022;</div><h3>LLM SEO</h3><p>Page and template structure engineered so language models can parse, quote and attribute your content.</p><span class="card-more">Explore LLM SEO &rarr;</span></a>
       <a class="card card-link" href="services.html#technical"><div class="card-icon">&#9881;</div><h3>Technical SEO</h3><p>Crawl budget, index bloat, Core Web Vitals, rendering, migrations. The foundation everything else sits on.</p><span class="card-more">Explore technical &rarr;</span></a>
       <a class="card card-link" href="services.html#semantic"><div class="card-icon">&#9678;</div><h3>Semantic &amp; On-Page SEO</h3><p>Concept coverage over keyword density. Entity mapping, topical depth, internal link architecture.</p><span class="card-more">Explore semantic &rarr;</span></a>
-      <a class="card card-link" href="services.html"><div class="card-icon">&#8862;</div><h3>All 16 services</h3><p>Content, digital PR, ecommerce, SaaS, local, international, programmatic, migrations, white-label and consulting.</p><span class="card-more">See everything &rarr;</span></a>
+      <a class="card card-link" href="services.html"><div class="card-icon">&#8862;</div><h3>All 22 services</h3><p>Content, digital PR, ecommerce, SaaS, local, international, programmatic, migrations, white-label, fractional CMO and consulting.</p><span class="card-more">See everything &rarr;</span></a>
     </div>
   </div>
 </section>
@@ -1075,6 +1076,7 @@ SERVICE_URLS = {
     "paid": "/services/performance-marketing/",
     "automation": "/services/marketing-automation/",
     "builds": "/services/ecommerce-development/",
+    "cmo": "/services/fractional-cmo/",
 }
 
 
@@ -1187,17 +1189,21 @@ GROWTH_SERVICES = "".join([
         "The shop, site or app your marketing sends people to. Built to load fast and to work with your tracking from day one.",
         ["Shopify and WooCommerce builds and redesigns", "Platform moves that protect your rankings",
          "Custom sites and mobile apps", "Email and SMS for abandoned baskets and repeat orders"], "Websites and apps"),
+    svc("cmo", "22", "Fractional CMO",
+        "A senior marketing leader part-time, for a fraction of a full-time salary. Strategy, budget and monthly reporting under one person who answers for the total result.",
+        ["One marketing plan across search, AI, paid, content and email", "Budget owned and moved monthly to what is working",
+         "A 90-day roadmap your team or ours delivers against", "One monthly report across every channel"], "Leadership"),
 ])
 
 PAGES["services"] = dict(
     title="Services | AI Search, SEO, Paid Ads, Data &amp; Websites | SVED Solution",
-    desc="Twenty-one services in three groups: AI search, SEO, and paid ads, marketing data and website builds. Take one, or run them together as a single plan.",
+    desc="Twenty-two services in three groups: AI search, SEO, and paid ads, marketing data, website builds and a fractional CMO. Take one, or run them as a single plan.",
     slug="services/",
     body=f"""
 {phero('<a href="index.html">Home</a> / Services',
        'Services',
        'Everything it takes to be found and chosen.',
-       'Twenty-one services in three groups: AI search, SEO, and the paid ads, data and websites that turn attention into sales. Take one, or let us run them together as a single plan.')}
+       'Twenty-two services in three groups: AI search, SEO, and the paid ads, data, websites and marketing leadership that turn attention into sales. Take one, or let us run them together as a single plan.')}
 
 <section class="sec">
   <div class="wrap">
@@ -2333,6 +2339,12 @@ def industry_page(i):
   </div>
 </section>
 
+<section class="sec-sm band-alt">
+  <div class="wrap center">
+    <p style="max-width:720px;margin:0 auto">Need more than search? Our <a href="/services/fractional-cmo/">fractional CMO service</a> runs the whole marketing plan for {lc(label)} &mdash; strategy, budget and monthly reporting under one senior leader, part-time.</p>
+  </div>
+</section>
+
 {faq(industry_faqs(i))}
 
 {cta("See how visible you are in AI answers.",
@@ -2633,19 +2645,50 @@ SERVICES = [
       q="What is a site migration?"),
 
     S("white-label-seo", "White-Label SEO", "Core SEO", "&#9783;",
-      "White-label SEO means we do the SEO and AI search work and you present it to your client as your own. We work under your brand and under a confidentiality agreement, from a single review to full monthly delivery, and we report in your template. Your client never knows we exist.",
-      "white label SEO India, SEO reseller, outsourced SEO agency, white label GEO, agency partnership",
+      "White-label SEO means we do the SEO, AI search and paid media work and your agency presents it to the client as its own. We work under your brand and under a confidentiality agreement, from a single review to full monthly delivery across several clients, and we report in your template. Your client never knows we exist.",
+      "white label SEO India, SEO reseller, outsourced SEO agency, white label GEO, white label PPC, agency partnership",
       ["Deliver reviews, plans and the work itself under your brand",
+       "Add GEO and AI visibility as services you can sell this quarter, without hiring",
+       "Run paid ads delivery &mdash; Google, Microsoft, Meta &mdash; under your brand",
        "Report in your template, tone and format",
-       "Start with a single review and grow to full monthly delivery",
-       "Add AI search visibility as a service you can sell straight away",
+       "Quote each deliverable as a fixed price before you pitch, so your margin is known",
        "Keep your account manager as the only person the client speaks to"],
-      ["Confidentiality and partnership agreement", "Review and report templates in your brand",
-       "Agreed delivery times", "One named contact on our side"],
+      ["Confidentiality and partnership agreement", "Fixed quote per deliverable, before you pitch",
+       "Review and report templates in your brand", "One named contact on our side"],
       [("How do you stay invisible?",
         "Everything is delivered in your branding. We never contact your client directly. Every document carries your name. The confidentiality agreement is signed before any work starts."),
        ("Can you join client calls?",
-        "Yes, as a member of your team, if you want technical depth in the room. Many partners like this for larger pitches. It is your decision.")]),
+        "Yes, as a member of your team, if you want technical depth in the room. Many partners like this for larger pitches. It is your decision."),
+       ("Can you deliver paid ads white-label too?",
+        "Yes. Search and shopping ads on Google and Microsoft, and paid social on Meta, delivered and reported under your brand. This is the most common gap we fill: clients ask their SEO agency to take over the ads, and the agency has nobody to run them. You sell the retainer; we run the accounts."),
+       ("What does it cost and what margin can we make?",
+        "Each deliverable is quoted as a fixed price before you pitch, so you can set your client's price with your margin known in advance. What you charge the client is your business, and we never see it. We do not publish a rate card your clients could find."),
+       ("What if the client asks who does the work?",
+        "That is your call, and both answers are common. Some partners present us as their technical team, which is true. Others say nothing, which the agreement supports. Either way, we never answer that question for you &mdash; we are not in the room."),
+       ("Is our client list safe with you?",
+        "The confidentiality agreement covers your client list, your pricing and your methods, and it is signed before you show us anything. We also will not take on your client directly &mdash; not during the partnership and not after it.")],
+      body="""
+<h2>Why agencies come to us now</h2>
+<p>Client asks are widening faster than agency teams are. By early 2026, 68.01% of Google searches ended without a click to any website (SparkToro), AI answers sit above the results on a growing share of commercial searches, and clients have started asking their agency directly: <em>why isn't ChatGPT recommending us?</em> At the same time, retainers are under pressure from AI-assisted delivery &mdash; clients expect more work for the same money, not less.</p>
+<p>Answering that with hires is slow and expensive: a senior SEO, a GEO specialist and a media buyer are three different salaries. Answering it with a white-label partner means you can say yes to the brief this week, at a cost you knew before you pitched. One partner agency resells our delivery across three of its clients; its feedback is on our <a href="reviews.html">reviews page</a>.</p>
+<h2>What you can resell</h2>
+<ul>
+  <li><strong>AI visibility audits.</strong> A 20-test review of a client's site and AI presence, delivered as a branded report you can charge for or pitch with.</li>
+  <li><strong>GEO and AI search retainers.</strong> Entity building, citations, answer-block content and monthly AI-mention tracking &mdash; the service clients are starting to ask every agency for.</li>
+  <li><strong>Technical SEO.</strong> Crawls, fixes, migrations and Core Web Vitals work, written up in your template.</li>
+  <li><strong>Content production.</strong> Briefs, articles and on-page work in your client's tone.</li>
+  <li><strong>Paid media.</strong> Google, Microsoft and Meta accounts run and reported under your brand.</li>
+  <li><strong>Monthly reporting.</strong> The hours that eat your delivery time, done for you in your format.</li>
+</ul>
+<h2>How a partnership starts</h2>
+<ol>
+  <li><strong>Sign the confidentiality agreement.</strong> Before you show us a single client name.</li>
+  <li><strong>Start with one deliverable.</strong> Usually an audit for one client, at a fixed price, so you can judge the quality with little at stake.</li>
+  <li><strong>Set up your templates.</strong> We rebuild our report and audit formats in your brand, tone and structure. Done once, used for every client after.</li>
+  <li><strong>Grow at your pace.</strong> Add clients and services as you win them. There is no minimum volume and no lock-in; the agreement protects you either way.</li>
+</ol>""",
+      title="White-Label SEO, GEO &amp; Paid Ads for Agencies | SVED Solution",
+      who='Agencies &mdash; SEO, web, design, PR or full-service &mdash; whose clients are asking for more than the team can currently deliver: AI visibility, technical depth or paid media. Also consultants who sell the strategy and need a delivery arm. If you are a business rather than an agency, you want our <a href="services.html">direct services</a> instead.'),
 
     S("seo-consulting", "SEO Consulting", "Core SEO", "&#9998;",
       "SEO consulting is direct time with an experienced SEO strategist at $30 per hour. Use it for a review of your site, a second opinion on an agency or a plan, or training for your own team. Clients also get our library of 39 written step-by-step guides.",
@@ -2746,6 +2789,56 @@ SERVICES = [
       title="Ecommerce Development Agency | Shopify, WooCommerce &amp; Apps | SVED Solution",
       who="Retailers and brands that need a new shop, a faster one or a move to a better platform, and businesses that need a website or app built properly the first time.",
       surfaces=False),
+
+    S("fractional-cmo", "Fractional CMO", "Growth", "&#9733;",
+      "A fractional CMO is a senior marketing leader who runs your marketing part-time, for a fraction of a full-time salary. We set the strategy, own the budget, direct the delivery and report to you every month in plain English, with a 22-service team behind the plan covering search, AI visibility, paid ads, content, tracking and the website itself.",
+      "fractional CMO, fractional CMO India, fractional CMO services, part time CMO, outsourced marketing department, virtual CMO, fractional marketing director",
+      ["Set one marketing plan across search, AI visibility, paid ads, content and email",
+       "Own the budget: decide what to spend where, and move money when a channel stops paying",
+       "Direct the delivery team against a 90-day roadmap &mdash; ours, yours or a mix of both",
+       "Report to you monthly: what was spent, what came back, and what changes next month",
+       "Join your leadership calls as your head of marketing, without the full-time salary"],
+      ["Marketing strategy and a 90-day roadmap", "Channel budget, reviewed and moved monthly",
+       "One monthly report across every channel", "A named strategist you can call"],
+      [("How is a fractional CMO different from hiring an agency?",
+        "An agency runs the channel you hired it for and judges itself by that channel. A fractional CMO decides which channels deserve money at all, sets the targets each channel is judged by, and answers to you for the total result. We can be both, but the CMO role comes with a duty the agency role does not: telling you when a channel &mdash; including one of ours &mdash; should be cut."),
+       ("How is it different from a full-time marketing hire?",
+        "Nobody is senior at search, AI visibility, paid ads, content, tracking and web development at the same time; those are different careers. A full-time hire gives you one of those skills full-time. A fractional CMO gives you the senior judgement part-time and borrows each specialist only for the hours the plan needs, which is why it costs less than one salary."),
+       ("How much of your time do we get?",
+        "Scope is agreed after the first review, because a launch quarter needs more leadership hours than a steady one. Every engagement includes the monthly report, a monthly planning call and a named strategist you can reach between calls. The smallest way to start is a <a href=\"/services/seo-consulting/\">consulting session at $30 per hour</a>."),
+       ("We already have a marketing team. Does this still fit?",
+        "Often best of all. Your team keeps doing the work it is good at; we set the direction, the priorities and the targets, and bring specialists only for the gaps. If you already have a CMO, you do not need this &mdash; look at our delivery services instead."),
+       ("Do we have to use SVED for the delivery?",
+        "No. The roadmap names what needs doing; who does it is your decision. Many clients use our team because it is already behind the plan, but the plan is written so any competent supplier, or your own staff, can carry it out.")],
+      body="""
+<h2>Why businesses are hiring part-time marketing leaders now</h2>
+<p>By early 2026, 68.01% of Google searches ended without a click to any website (SparkToro). When Google shows an AI answer above the results, clicks to the first ordinary result fall by around 58% (Ahrefs, December 2025). Buyers now split their research between Google, AI assistants, maps, marketplaces and social video &mdash; and each of those is its own discipline.</p>
+<p>That is a leadership problem before it is a delivery problem. Most businesses respond by hiring one marketer and asking them to cover everything, or by hiring three agencies that each argue for their own channel. A fractional CMO is the third option: one senior person responsible for the whole result, backed by specialists who are only paid for when the plan needs them.</p>
+<h2>What a month looks like</h2>
+<ol>
+  <li><strong>Week 1 &mdash; the numbers.</strong> Last month's spend and revenue by channel, checked against your sales records, not the ad platforms' own counts.</li>
+  <li><strong>Week 2 &mdash; the decisions.</strong> The monthly planning call: what gets more budget, what gets cut, what gets tested. You approve the changes; nothing moves without you.</li>
+  <li><strong>Weeks 3&ndash;4 &mdash; the work.</strong> The delivery team carries out the agreed changes while the strategist watches the early numbers.</li>
+  <li><strong>Month end &mdash; the report.</strong> One written report across every channel, in plain English, with next month's plan attached.</li>
+</ol>
+<h2>One leader, your industry's playbook</h2>
+<p>The plan starts from what already works in your sector. We publish how we approach each one:</p>
+<ul>
+  <li><a href="healthcare-ivf-seo.html">Fractional CMO for healthcare, IVF &amp; clinics</a></li>
+  <li><a href="ecommerce-d2c-seo.html">Fractional CMO for ecommerce &amp; D2C brands</a></li>
+  <li><a href="saas-ai-product-seo.html">Fractional CMO for SaaS &amp; AI products</a></li>
+  <li><a href="web3-crypto-seo.html">Fractional CMO for Web3 &amp; blockchain</a></li>
+  <li><a href="it-services-app-development-seo.html">Fractional CMO for IT services &amp; app development</a></li>
+  <li><a href="education-edtech-seo.html">Fractional CMO for education &amp; EdTech</a></li>
+  <li><a href="financial-services-seo.html">Fractional CMO for financial services</a></li>
+  <li><a href="local-business-seo.html">Fractional CMO for local, retail &amp; studios</a></li>
+  <li><a href="security-loss-prevention-seo.html">Fractional CMO for security &amp; loss prevention</a></li>
+</ul>
+<h2>What it costs</h2>
+<p>A monthly fee agreed after the first review, sized to your budget and how much leadership time the quarter needs. It is a fraction of a full-time CMO salary, and you can stop with a month's notice. The smallest first step is a consulting session at $30 per hour; the usual first step is the free AI visibility check below.</p>""",
+      title="Fractional CMO Services | A Part-Time Marketing Leader | SVED Solution",
+      who="Founders doing the marketing themselves between other jobs, and businesses with a junior marketer but nobody senior setting direction. If you already have a marketing leader, we slot in underneath as the delivery team instead.",
+      q="What is a fractional CMO?"),
 ]
 
 
@@ -3097,7 +3190,7 @@ NOT_FOUND_BODY = """
 <section class="sec">
   <div class="wrap">
     <div class="grid g3">
-      <a class="card card-link" href="services.html"><div class="card-icon">&#9670;</div><h3>Services</h3><p>Twenty-one services across AI search, SEO, paid ads, data and websites.</p><span class="card-more">Browse services &rarr;</span></a>
+      <a class="card card-link" href="services.html"><div class="card-icon">&#9670;</div><h3>Services</h3><p>Twenty-two services across AI search, SEO, paid ads, data, websites and marketing leadership.</p><span class="card-more">Browse services &rarr;</span></a>
       <a class="card card-link" href="generative-engine-optimization.html"><div class="card-icon">&#10022;</div><h3>GEO</h3><p>Get named by ChatGPT, Perplexity and Gemini.</p><span class="card-more">Explore GEO &rarr;</span></a>
       <a class="card card-link" href="insights.html"><div class="card-icon">&#9998;</div><h3>Insights</h3><p>Guides on SEO and AI search, from the people who do the work.</p><span class="card-more">Read insights &rarr;</span></a>
       <a class="card card-link" href="case-studies.html"><div class="card-icon">&#9636;</div><h3>Case studies</h3><p>Results from paid ads, SEO, AI search and online shops.</p><span class="card-more">See results &rarr;</span></a>
