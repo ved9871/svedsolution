@@ -13,12 +13,21 @@ const RATE_LIMIT = 3;          // audits per IP
 const RATE_WINDOW = 3600;      // per hour
 const CACHE_TTL = 86400;       // 24h per domain
 
-// Crawlers that fetch pages to answer a live question. Blocking these keeps
-// a site out of AI answers.
-const SEARCH_BOTS = [
-  'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Perplexity-User',
-  'Claude-SearchBot', 'Claude-User'
-];
+// Crawlers that build the search results AI assistants draw on. Blocking these
+// can keep a site out of AI answers.
+const SEARCH_BOTS = ['OAI-SearchBot', 'PerplexityBot', 'Claude-SearchBot'];
+
+// Agents that open a page because a person asked a question. The vendors differ
+// on robots.txt (checked December 2026):
+//   ChatGPT-User     rules may not apply, and it does not decide what appears in search
+//                    https://developers.openai.com/api/docs/bots
+//   Perplexity-User  generally ignores the rules
+//                    https://docs.perplexity.ai/docs/resources/perplexity-crawlers
+//   Claude-User      obeys the rules, and a block may make a site less visible
+//                    https://support.claude.com/en/articles/8896518
+// So only a Claude-User block costs points. The other two are explained instead.
+const CLAUDE_USER = 'Claude-User';
+const UNBOUND_USER_BOTS = ['ChatGPT-User', 'Perplexity-User'];
 
 // Crawlers that collect text to train models. Blocking these is a legitimate
 // choice and does not remove a site from AI answers, so it is not penalised.
@@ -315,8 +324,8 @@ async function runAudit(u, env, resolved) {
   // 1. Can AI tools reach your site?
   // ======================================================================
 
-  // AI crawlers. The ones that fetch pages for live answers matter for being
-  // quoted; the training crawlers are a separate, legitimate choice to block.
+  // AI crawlers. The search crawlers matter for being quoted; the training
+  // crawlers are a separate, legitimate choice to block.
   const robotsReal = isRealTextFile(robots);
   if (robots.ok && !robotsReal) {
     add('access', 'AI assistants are allowed in', 'bad',
@@ -324,15 +333,29 @@ async function runAudit(u, env, resolved) {
       'Serve a real plain-text robots.txt file at /robots.txt.');
   } else {
     const rules = robotsReal ? parseRobots(robots.text) : [];
-    const blockedSearch = SEARCH_BOTS.filter(b => blockedFor(rules, b));
-    const blockedTraining = TRAINING_BOTS.filter(b => blockedFor(rules, b));
+    const blocked = bots => bots.filter(b => blockedFor(rules, b));
+    const blockedSearch = blocked(SEARCH_BOTS);
+    const blockedTraining = blocked(TRAINING_BOTS);
+    const blockedUnbound = blocked(UNBOUND_USER_BOTS);
+    const claudeUserBlocked = blockedFor(rules, CLAUDE_USER);
+    const claudeUserNote = 'Claude-User opens your pages when someone asks Claude a question, and it obeys robots.txt, so Claude cannot read your pages at that moment.';
+    const unboundNote = blockedUnbound.length
+      ? ` You ${blockedTraining.length || blockedSearch.length || claudeUserBlocked ? 'also ' : ''}block ${blockedUnbound.join(', ')}. A person's question starts those visits, so they may ignore robots.txt. This does not affect your score.`
+      : '';
     if (blockedSearch.length) {
       add('access', 'AI assistants are allowed in', 'bad',
-        `Your robots.txt blocks ${blockedSearch.join(', ')}. These are the crawlers that fetch pages when someone asks an AI assistant a question, so a blocked site cannot be quoted or linked in the answer.`,
+        `Your robots.txt blocks ${blockedSearch.join(', ')}. AI assistants use these crawlers to find pages they can show as sources, so your site can be left out of their answers.${claudeUserBlocked ? ` It also blocks Claude-User. ${claudeUserNote}` : ''}${unboundNote}`,
         'Remove the block on these crawlers in robots.txt, unless staying out of AI answers is a deliberate choice.');
+    } else if (claudeUserBlocked) {
+      add('access', 'AI assistants are allowed in', 'warn',
+        `Your robots.txt blocks Claude-User. ${claudeUserNote}${unboundNote}`,
+        'Remove the block on Claude-User in robots.txt, unless keeping Claude out is a deliberate choice.');
     } else if (blockedTraining.length) {
       add('access', 'AI assistants are allowed in', 'ok',
-        `The crawlers that fetch pages for live AI answers are allowed. You block ${blockedTraining.length} crawler(s) used for training AI models (${blockedTraining.join(', ')}), which is a fair choice and does not stop you appearing in answers.`);
+        `The crawlers AI assistants use to find pages for their answers are allowed. You block ${blockedTraining.length} crawler(s) used for training AI models (${blockedTraining.join(', ')}), which is a fair choice and does not stop you appearing in answers.${unboundNote}`);
+    } else if (blockedUnbound.length) {
+      add('access', 'AI assistants are allowed in', 'ok',
+        `The crawlers AI assistants use to find pages for their answers are allowed.${unboundNote}`);
     } else {
       add('access', 'AI assistants are allowed in', 'ok',
         robotsReal
