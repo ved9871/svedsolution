@@ -42,9 +42,9 @@ SISTER = ("Web3Tech Network", "https://www.web3technetwork.com",
 TRADE_NAME = "SVED Solution"
 FOUNDED = "2018"
 
-# Social profiles carried over from the Web3Tech Network group.
+# LinkedIn is SVED's own page; the other profiles are carried over from the Web3Tech Network group.
 SOCIALS = [
-    ("LinkedIn", "in", "https://www.linkedin.com/company/web3-tech-network/"),
+    ("LinkedIn", "in", "https://www.linkedin.com/company/sved-solution/"),
     ("X", "X", "https://x.com/Web3TechNetwork"),
     ("YouTube", "YT", "https://www.youtube.com/channel/UCLEeUbTJUO4d7nALNrh1USQ"),
     ("Telegram", "TG", "https://t.me/web3tech_network"),
@@ -428,7 +428,7 @@ ORG_SCHEMA = """{
   "contactPoint":[
     {"@type":"ContactPoint","telephone":"+917846045690","email":"hello@svedsolution.com","contactType":"sales","areaServed":["AE","IN","US","GB"],"availableLanguage":["English","Hindi","Bengali"]}
   ],
-  "sameAs":["https://www.linkedin.com/company/svedsolution","https://www.youtube.com/@svedsolution"],
+  "sameAs":["https://www.linkedin.com/company/sved-solution","https://www.youtube.com/@svedsolution"],
   "parentOrganization":{"@type":"Organization","name":"Web3Tech Network","url":"https://www.web3technetwork.com"}
 }"""
 
